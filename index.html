@@ -1,0 +1,852 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>霧屏山莊殺人事件</title>
+<meta name="description" content="颱風夜，山莊主人死在反鎖的書房裡。四個受困者，十五分鐘，你只能指認一次。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="霧屏山莊殺人事件｜推理遊戲">
+<meta property="og:description" content="颱風夜，山莊主人死在反鎖的書房裡。四個受困者，十五分鐘，你只能指認一次。">
+<meta name="theme-color" content="#2a2318">
+<!--
+  ============================================================
+   霧屏山莊殺人事件 — 單檔偵探推理遊戲
+   ⚠ 往下捲有雷。案件資料在 CASE 物件，最終答案在 SOLUTION（已編碼）。
+  ============================================================
+-->
+<style>
+:root{
+  --paper:#e9dcbe; --paper2:#dfd0ac; --paper3:#cdba91;
+  --ink:#2c2118; --ink2:#5d4c38; --ink3:#8b7757;
+  --red:#a5322a; --red2:#c8503f; --green:#4a6b3a;
+  --tape:rgba(212,196,158,.85);
+  --shadow:0 6px 18px rgba(60,42,20,.28);
+  --serif:"Noto Serif TC","Songti TC","STSong","PMingLiU","Times New Roman",serif;
+  --mono:"Courier New",ui-monospace,"Noto Sans TC",monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;font-family:var(--serif);color:var(--ink);
+  background:#2a2318;
+  background-image:
+    radial-gradient(ellipse at 50% 0%,#3b3122 0%,#221c13 70%);
+  overflow:hidden;
+}
+.grain::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+button{font-family:inherit;color:inherit;cursor:pointer}
+
+/* ---------- 通用紙張 ---------- */
+.paper{
+  position:relative;background:var(--paper);
+  background-image:linear-gradient(115deg,rgba(255,255,255,.35),rgba(0,0,0,.05));
+  box-shadow:var(--shadow);
+}
+.btn{
+  background:var(--paper2);border:1.5px solid var(--ink2);color:var(--ink);
+  padding:9px 18px;font-size:15px;letter-spacing:.06em;
+  box-shadow:2px 2px 0 rgba(60,42,20,.35);transition:.12s;
+}
+.btn:hover{background:var(--paper);transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(60,42,20,.4)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(60,42,20,.35)}
+.btn.red{background:var(--red);color:#f3e6cb;border-color:#5e1a14}
+.btn.red:hover{background:var(--red2)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:2px 2px 0 rgba(60,42,20,.2)!important}
+.stamp{
+  display:inline-block;border:3px double var(--red);color:var(--red);
+  padding:4px 14px;font-family:var(--mono);font-weight:bold;letter-spacing:.2em;
+  transform:rotate(-6deg);opacity:.85;
+}
+
+/* ---------- 畫面切換 ---------- */
+.screen{position:fixed;inset:0;display:none;overflow:auto}
+.screen.on{display:block}
+
+/* ---------- 封面 ---------- */
+#titleScreen{display:none;place-items:center}
+#titleScreen.on{display:grid}
+.folder{
+  width:min(92vw,620px);padding:44px 38px 34px;text-align:center;
+  border:1px solid rgba(90,66,32,.5);transform:rotate(-.6deg);
+}
+.folder .tab{
+  position:absolute;top:-26px;left:34px;width:150px;height:28px;background:var(--paper3);
+  border-radius:6px 12px 0 0;box-shadow:0 -3px 8px rgba(0,0,0,.18);
+}
+.folder h1{margin:.1em 0 .15em;font-size:clamp(30px,7vw,50px);letter-spacing:.1em;font-weight:700}
+.folder .sub{font-family:var(--mono);font-size:13px;color:var(--ink3);letter-spacing:.22em;margin-bottom:22px}
+.folder .line{height:1px;background:var(--ink3);opacity:.5;margin:18px 0}
+.folder .meta{font-size:14px;color:var(--ink2);line-height:2;text-align:left;font-family:var(--mono)}
+.folder .meta b{font-family:var(--serif)}
+#bestRank{margin-top:14px;font-family:var(--mono);font-size:13px;color:var(--ink3)}
+
+/* ---------- 開場 ---------- */
+#introScreen{display:none;place-items:center;padding:20px}
+#introScreen.on{display:grid}
+.intro-card{width:min(92vw,660px);padding:38px 34px;min-height:340px;display:flex;flex-direction:column}
+#introText{flex:1;font-size:17px;line-height:2.1;white-space:pre-wrap}
+#introText .em{color:var(--red);font-weight:700}
+.intro-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.intro-foot .pg{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+
+/* ---------- 主畫面 ---------- */
+#gameScreen{display:none}
+#gameScreen.on{display:flex;flex-direction:column}
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:8px 14px;
+  background:#1d1810;border-bottom:1px solid #4a3c26;color:#c9b68d;
+}
+.topbar .ttl{font-size:15px;letter-spacing:.14em}
+.topbar .clock{font-family:var(--mono);font-size:13px;color:#8f7c58}
+.topbar .sp{flex:1}
+.mtabs{display:none;gap:6px}
+.mtabs button{background:#2c2418;border:1px solid #56462c;color:#c9b68d;padding:6px 14px;font-size:14px}
+.mtabs button.on{background:var(--paper2);color:var(--ink)}
+
+.stage{flex:1;display:flex;min-height:0}
+.pane-left{flex:1.35;min-width:0;display:flex;flex-direction:column;padding:12px;gap:10px}
+.pane-right{
+  flex:1;min-width:0;max-width:460px;display:flex;flex-direction:column;
+  background:var(--paper);border-left:6px double #6b573a;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+/* 場景切換 */
+.scene-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.scene-tabs button{
+  background:#332a1c;border:1px solid #5b4a2e;color:#bda882;padding:6px 13px;font-size:14px;letter-spacing:.05em;
+}
+.scene-tabs button.on{background:var(--paper2);color:var(--ink);border-color:var(--ink2)}
+.scene-tabs button .dot{color:var(--red2);font-size:11px;vertical-align:2px}
+
+.scene-wrap{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.scene-box{
+  flex:0 1 auto;min-height:0;width:100%;aspect-ratio:800/470;max-height:100%;
+  position:relative;border:1px solid #5b4a2e;background:#191410;overflow:hidden;margin:0 auto;
+}
+.scene-box svg{width:100%;height:100%;display:block}
+.scene-desc{
+  flex:0 0 auto;background:rgba(233,220,190,.93);border-left:4px solid var(--red);
+  padding:9px 13px;font-size:14.5px;line-height:1.8;color:var(--ink);max-height:26%;overflow:auto;
+}
+
+/* 熱區 */
+.hot{cursor:pointer}
+.hot .ring{fill:rgba(200,80,63,.16);stroke:var(--red2);stroke-width:2;stroke-dasharray:4 4}
+.hot .ring.pulse{animation:pulse 2.2s infinite ease-in-out}
+@keyframes pulse{0%,100%{opacity:.45;r:15}50%{opacity:1;r:19}}
+.hot:hover .ring{fill:rgba(200,80,63,.32)}
+.hot.done .ring{stroke:#6d8a58;fill:rgba(109,138,88,.14);stroke-dasharray:none;animation:none}
+.hot .tip{font-family:var(--serif);font-size:13px;fill:#e3d3ab;paint-order:stroke;stroke:#191410;stroke-width:4;opacity:0;transition:.15s}
+.hot:hover .tip{opacity:1}
+.person{cursor:pointer}
+.person:hover .pbody{stroke:var(--red2)}
+.person .plabel{font-size:13px;fill:#e3d3ab;paint-order:stroke;stroke:#191410;stroke-width:4;text-anchor:middle}
+
+/* 筆記本 */
+.nb-head{padding:12px 14px 8px;border-bottom:1px dashed var(--ink3)}
+.nb-head h2{margin:0 0 8px;font-size:17px;letter-spacing:.14em}
+.prog{display:flex;gap:12px;font-family:var(--mono);font-size:12px;color:var(--ink2);align-items:center}
+.bar{flex:1;height:7px;background:rgba(90,66,32,.22);border:1px solid rgba(90,66,32,.4)}
+.bar i{display:block;height:100%;background:var(--red);transition:width .4s}
+.bar.d i{background:#6b7f4e}
+.nb-tabs{display:flex;gap:0;padding:8px 14px 0}
+.nb-tabs button{flex:1;background:transparent;border:none;border-bottom:2px solid transparent;padding:7px 0;font-size:15px;color:var(--ink3);letter-spacing:.1em}
+.nb-tabs button.on{color:var(--ink);border-bottom-color:var(--red);font-weight:700}
+.nb-body{flex:1;min-height:0;overflow:auto;padding:12px 14px 8px}
+.nb-foot{flex:0 0 auto;padding:10px 14px 14px;border-top:1px dashed var(--ink3);display:flex;flex-direction:column;gap:8px}
+.hintline{font-size:12.5px;color:var(--ink3);line-height:1.6;min-height:1.6em}
+
+/* 卡片 */
+.card{
+  position:relative;background:linear-gradient(160deg,#f2e8cf,#e2d3ae);
+  border:1px solid rgba(90,66,32,.45);padding:10px 12px 11px;margin-bottom:10px;
+  box-shadow:2px 3px 7px rgba(60,42,20,.22);cursor:pointer;transition:.13s;
+}
+.card:nth-child(odd){transform:rotate(-.35deg)}
+.card:nth-child(even){transform:rotate(.3deg)}
+.card:hover{transform:translateY(-2px) rotate(0deg);box-shadow:3px 5px 11px rgba(60,42,20,.3)}
+.card.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red),3px 4px 9px rgba(60,42,20,.3);transform:rotate(0deg) scale(1.01)}
+.card .tag{
+  position:absolute;top:-1px;right:-1px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  background:var(--ink2);color:var(--paper);padding:2px 7px;
+}
+.card.t-testimony .tag{background:#5b6b46}
+.card.t-deduction{background:linear-gradient(160deg,#f6ecd2,#ecdcb6);border-color:var(--red);border-left-width:4px}
+.card.t-deduction .tag{background:var(--red)}
+.card h4{margin:0 0 4px;font-size:15.5px;letter-spacing:.04em;padding-right:52px}
+.card p{margin:0;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.card .src{margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.empty{color:var(--ink3);font-size:14px;line-height:2;text-align:center;padding:30px 10px}
+
+/* Modal */
+.mask{position:fixed;inset:0;background:rgba(20,15,8,.78);display:none;place-items:center;padding:16px;z-index:40}
+.mask.on{display:grid}
+.modal{width:min(94vw,620px);max-height:88vh;overflow:auto;padding:22px 24px}
+.modal h3{margin:0 0 4px;font-size:20px;letter-spacing:.1em}
+.modal .role{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-bottom:12px}
+.speech{
+  background:rgba(255,252,240,.75);border-left:3px solid var(--ink3);padding:10px 13px;
+  font-size:15px;line-height:1.95;margin-bottom:14px;white-space:pre-wrap;
+}
+.speech.new{border-left-color:var(--red);animation:flash .5s}
+@keyframes flash{from{background:#f7e2b8}to{background:rgba(255,252,240,.75)}}
+.ev-title{font-size:13px;color:var(--ink2);letter-spacing:.1em;margin:14px 0 8px;border-bottom:1px dashed var(--ink3);padding-bottom:5px}
+.ev-row{display:flex;flex-wrap:wrap;gap:7px}
+.ev-chip{
+  background:var(--paper2);border:1px solid rgba(90,66,32,.5);padding:6px 11px;font-size:13.5px;
+  box-shadow:1px 2px 0 rgba(60,42,20,.25);
+}
+.ev-chip:hover{background:#f4ead0}
+.ev-chip.used{opacity:.45}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+
+/* 推論動畫 */
+#combineFx{position:fixed;inset:0;display:none;place-items:center;background:rgba(20,15,8,.86);z-index:60}
+#combineFx.on{display:grid}
+.fx-wrap{position:relative;width:min(94vw,640px);text-align:center}
+.fx-cards{display:flex;justify-content:center;gap:clamp(20px,9vw,90px);align-items:center;position:relative}
+.fx-card{width:min(38vw,190px);padding:12px;font-size:14px;line-height:1.7;background:linear-gradient(160deg,#f2e8cf,#e2d3ae);border:1px solid rgba(90,66,32,.5);box-shadow:var(--shadow)}
+.fx-card:first-child{transform:rotate(-3deg)}
+.fx-card:last-child{transform:rotate(2.5deg)}
+.fx-string{position:absolute;top:50%;left:12%;right:12%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;box-shadow:0 0 8px rgba(165,50,42,.8)}
+.fx-string.go{animation:string .55s .25s forwards}
+@keyframes string{to{transform:scaleX(1)}}
+.fx-out{margin-top:26px;opacity:0}
+.fx-out.go{animation:rise .5s .75s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fx-out .card{cursor:default;display:inline-block;text-align:left;max-width:min(90vw,420px)}
+
+/* 指認 */
+#accuseModal .modal{width:min(94vw,680px)}
+.acc-warn{background:rgba(165,50,42,.12);border:1px solid var(--red);padding:12px 14px;font-size:14.5px;line-height:1.9;margin-bottom:16px}
+.acc-block{margin-bottom:16px}
+.acc-block label{display:block;font-size:14px;letter-spacing:.1em;margin-bottom:6px;font-weight:700}
+.acc-block select{
+  width:100%;font-family:var(--serif);font-size:14.5px;padding:8px 10px;
+  background:#f3e9d0;border:1px solid var(--ink2);color:var(--ink);margin-bottom:6px;
+}
+.acc-block .basis{font-size:12.5px;color:var(--ink3);margin-bottom:4px;letter-spacing:.06em}
+
+/* 結局 */
+#endScreen{display:none;place-items:center;padding:20px}
+#endScreen.on{display:grid}
+.end-card{width:min(94vw,700px);padding:34px 32px}
+.end-card .rank{font-family:var(--mono);font-size:64px;line-height:1;text-align:center;letter-spacing:.05em}
+.end-card .rank.ok{color:var(--green)}
+.end-card .rank.no{color:var(--red)}
+.end-card .verdict{text-align:center;font-size:20px;letter-spacing:.22em;margin:6px 0 20px}
+.end-card .body{font-size:16px;line-height:2.15;white-space:pre-wrap;border-top:1px dashed var(--ink3);border-bottom:1px dashed var(--ink3);padding:18px 0;max-height:58vh;overflow:auto}
+.end-card .body b{color:var(--red)}
+.end-foot{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+  background:#241d13;color:#e8d9b4;border:1px solid #6b573a;padding:10px 20px;font-size:14.5px;
+  z-index:80;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center;
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 教學 */
+.tut{
+  position:absolute;background:#241d13;color:#e8d9b4;border:1px solid #7d6642;
+  padding:8px 13px;font-size:13.5px;line-height:1.7;z-index:30;box-shadow:var(--shadow);max-width:250px;
+}
+.tut b{color:#e8b34a}
+
+/* 手機 */
+@media (max-width:900px){
+  .mtabs{display:flex}
+  .stage{display:block;height:100%;overflow:hidden}
+  .pane-left,.pane-right{display:none;height:100%;max-width:none}
+  body.m-scene .pane-left{display:flex}
+  body.m-note .pane-right{display:flex;border-left:none}
+  .topbar .ttl{font-size:13.5px}
+  .topbar .clock{display:none}
+  /* 手機沒有 hover：熱區放大、標籤常駐 */
+  .hot .ring{r:36}
+  .hot .ring.pulse{animation:pulseM 2.2s infinite ease-in-out}
+  @keyframes pulseM{0%,100%{opacity:.5;r:33}50%{opacity:1;r:41}}
+  .hot .tip{opacity:1;font-size:21px;stroke-width:6}
+  .person .plabel{font-size:21px;stroke-width:6}
+  .scene-wrap{justify-content:flex-start}
+  .scene-desc{font-size:15px;max-height:none;flex:0 0 auto}
+  .pane-left{padding:10px 10px 14px}
+}
+</style>
+
+<!-- ================= 封面 ================= -->
+<section id="titleScreen" class="screen on grain">
+  <div class="folder paper">
+    <div class="tab"></div>
+    <div class="sub">CASE FILE No.0417 — 山區命案</div>
+    <h1>霧屏山莊<br>殺人事件</h1>
+    <div class="stamp">機密</div>
+    <div class="line"></div>
+    <div class="meta">
+      <b>地點</b>　霧屏山莊（海拔 1,240m）<br>
+      <b>時間</b>　颱風夜 22:15，聯外道路坍方<br>
+      <b>死者</b>　簡文彥，55 歲，山莊主人<br>
+      <b>現場</b>　二樓書房，門窗自內反鎖<br>
+      <b>在場</b>　四名受困者<br>
+      <b>偵辦</b>　你（刑事警察，休假中）
+    </div>
+    <div class="line"></div>
+    <button class="btn red" id="startBtn" style="font-size:17px;padding:12px 34px">翻開卷宗</button>
+    <div id="bestRank"></div>
+  </div>
+</section>
+
+<!-- ================= 開場 ================= -->
+<section id="introScreen" class="screen grain">
+  <div class="intro-card paper">
+    <div id="introText"></div>
+    <div class="intro-foot">
+      <span class="pg" id="introPg"></span>
+      <button class="btn" id="introNext">繼續 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 主畫面 ================= -->
+<section id="gameScreen" class="screen">
+  <div class="topbar">
+    <span class="ttl">霧屏山莊殺人事件</span>
+    <span class="clock" id="clock">22:15 / 颱風警報中</span>
+    <span class="sp"></span>
+    <div class="mtabs">
+      <button id="mScene" class="on">現場</button>
+      <button id="mNote">筆記本</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="pane-left">
+      <div class="scene-tabs" id="sceneTabs"></div>
+      <div class="scene-wrap">
+        <div class="scene-box" id="sceneBox"></div>
+        <div class="scene-desc" id="sceneDesc"></div>
+      </div>
+    </div>
+    <aside class="pane-right">
+      <div class="nb-head">
+        <h2>偵查筆記本</h2>
+        <div class="prog">
+          <span>線索</span><span id="clueNum">0/0</span>
+          <span class="bar"><i id="clueBar" style="width:0"></i></span>
+        </div>
+        <div class="prog" style="margin-top:5px">
+          <span>推論</span><span id="dedNum">0/0</span>
+          <span class="bar d"><i id="dedBar" style="width:0"></i></span>
+        </div>
+      </div>
+      <div class="nb-tabs">
+        <button id="tabClue" class="on">線索</button>
+        <button id="tabDed">推論</button>
+      </div>
+      <div class="nb-body" id="nbBody"></div>
+      <div class="nb-foot">
+        <div class="hintline" id="hintLine"></div>
+        <button class="btn" id="combineBtn" disabled>選兩張線索進行推論</button>
+        <button class="btn red" id="accuseBtn">我知道兇手是誰了</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= 問話 ================= -->
+<div class="mask" id="askMask">
+  <div class="modal paper grain">
+    <h3 id="askName"></h3>
+    <div class="role" id="askRole"></div>
+    <div class="speech" id="askSpeech"></div>
+    <div class="ev-title">出示證物（點一件給對方看）</div>
+    <div class="ev-row" id="askEv"></div>
+    <div class="modal-foot"><button class="btn" id="askClose">結束問話</button></div>
+  </div>
+</div>
+
+<!-- ================= 推論動畫 ================= -->
+<div id="combineFx">
+  <div class="fx-wrap">
+    <div class="fx-cards">
+      <div class="fx-card" id="fxA"></div>
+      <div class="fx-string" id="fxStr"></div>
+      <div class="fx-card" id="fxB"></div>
+    </div>
+    <div class="fx-out" id="fxOut"></div>
+    <div style="margin-top:22px"><button class="btn" id="fxClose">收進筆記本</button></div>
+  </div>
+</div>
+
+<!-- ================= 指認 ================= -->
+<div class="mask" id="accuseModal">
+  <div class="modal paper grain">
+    <h3>最終指認</h3>
+    <div class="acc-warn" id="accWarn"></div>
+    <div id="accForm"></div>
+    <div class="modal-foot">
+      <button class="btn" id="accCancel">再想一下</button>
+      <button class="btn red" id="accSubmit">就是他，我確定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 結局 ================= -->
+<section id="endScreen" class="screen grain">
+  <div class="end-card paper">
+    <div class="rank" id="endRank"></div>
+    <div class="verdict" id="endVerdict"></div>
+    <div class="body" id="endBody"></div>
+    <div class="end-foot">
+      <button class="btn" id="endReplay">重新偵辦</button>
+      <button class="btn" id="endTitle">回到封面</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+/* ========= 案件資料 ========= */
+const INTRO = [
+"颱風「白鹿」在入夜後撞上中央山脈。\n\n晚上八點，通往霧屏山莊的唯一一條產業道路在第七公里處坍方。電話不通，訊號全無。山莊裡連你在內，一共六個人。\n\n你是刑警，只是這趟本來是來度假的。",
+"晚餐後，山莊主人<span class='em'>簡文彥</span>上二樓書房處理事情。\n\n21:40，全莊跳電十五分鐘。\n22:10，管家說書房從裡面鎖上了，敲門沒人應。\n22:15，門被撞開。\n\n簡文彥仰躺在地毯上，後腦一片血。門窗都從<span class='em'>內側</span>鎖著。",
+"在場的四個人，一個是他女兒，一個是做了二十年的管家，另外兩個是被困住的客人。\n\n下山最快也要等到天亮。\n\n在那之前，這棟房子裡有一個人正在等你算了。",
+"<span class='em'>怎麼玩</span>\n\n· 點場景裡<span class='em'>閃動的紅圈</span>可以搜證，點<span class='em'>人</span>可以問話。\n· 問話時把手上的證物<span class='em'>拿給對方看</span>，才問得出東西。\n· 筆記本裡選<span class='em'>兩張卡</span>互相對撞，撞得出來就是新的推論。\n· 準備好了按「我知道兇手是誰了」——<span class='em'>只能指認一次</span>。"
+];
+
+const CASE = {
+clues:{
+ c1:{n:"死者與死亡時間",t:"物證",p:"study",
+   d:"簡文彥仰躺在地毯上，後腦有一處撞擊傷，書桌桌角沾著血。屍斑尚未固定、下顎已經僵硬——死亡時間推估在 21:20 到 21:40 之間。\n可是大家是 22:10 才聽見書房裡有動靜的。"},
+ c2:{n:"銅製獎盃",t:"物證",p:"study",
+   d:"倒在屍體旁邊。底座沾了血，握把卻擦得發亮，一枚指紋也沒留下。\n擦拭得很仔細，但很急。"},
+ c3:{n:"插在門內側的鑰匙",t:"物證",p:"study",
+   d:"門是撞開的，鑰匙好端端插在內側鎖孔上。\n齒紋光亮、幾乎沒有磨損，鑰匙圈上什麼都沒掛。"},
+ c4:{n:"外套口袋裡的鑰匙",t:"物證",p:"study",
+   d:"死者掛在衣帽架上的外套，內袋裡有一把書房鑰匙。\n吊牌是磨舊的皮革，寫著「書房」兩個字，齒紋已經磨鈍。"},
+ c5:{n:"寫到一半的信",t:"物證",p:"study",
+   d:"壓在桌燈下，墨跡還沒乾透，沒有署名。\n「……二十年了，我不能再替他扛下去。明天一早我就去警局，把那天晚上真正開車的人說出來。」"},
+ c6:{n:"廚房的鑰匙櫃",t:"物證",p:"kitchen",
+   d:"七個掛鉤，每個都貼著房間名。「書房」那個鉤子是空的。\n鑰匙櫃在廚房後場的門邊，住客不會經過這裡。"},
+ c7:{n:"被塗改的採購單據",t:"物證",p:"kitchen",
+   d:"半年份的食材採購，好幾筆金額被塗改過，粗估短少十幾萬。\n角落有簡文彥的紅筆註記：「本週談」。"},
+ c8:{n:"總電箱與停電紀錄",t:"物證",p:"lounge",
+   d:"箱門內側掛著手寫的電力紀錄卡：「21:40 跳電／21:55 復電」。\n那十五分鐘裡，整棟樓伸手不見五指。"},
+ c9:{n:"泛黃的舊剪報",t:"物證",p:"hall",
+   d:"從一只行李箱的夾層掉出來。1998 年，山下省道肇事逃逸，一名女子當場死亡。\n肇事車輛登記在「霧屏山莊」名下，簡文彥認罪，緩刑。\n這張剪報被折過又攤開，折線都毛了。"},
+ c10:{n:"吳建霖的不在場說法",t:"證詞",
+   d:"「二十一點四十跳電以後，我一直在廚房收拾。柯小姐那時候還進來要熱水，她看得到我。」\n他把時間講得很清楚，清楚到像是背過。"},
+ c11:{n:"柯若嵐看到的人影",t:"證詞",
+   d:"「停電我摸黑去廚房要熱水，裡面有個人影，我還以為是老闆。」\n「幾點？大概跳電之後五分鐘吧。」"},
+ c12:{n:"簡佩瑜承認的爭執",t:"證詞",
+   d:"「九點十五我送茶上去，我們吵了一架。他說山莊他要處理掉。」\n「我以為他是要賣——原來他是要去自首。」"},
+ c13:{n:"鄭士豪的收購案",t:"證詞",
+   d:"「我這趟就是來簽收購約的，訂金都付了。」\n「可是他昨天突然說不賣了，說他有件事得先了結。」"},
+ c14:{n:"柯若嵐的真實身分",t:"證詞",
+   d:"「死的是我姐姐。」\n「那台車是山莊的沒錯，但坐在駕駛座的不是簡文彥——那天晚上他人在台北。我查了二十年。」"},
+ c15:{n:"吳建霖的否認",t:"證詞",
+   d:"「……那是老闆的事。我一個做廚房的，怎麼會知道。」\n「你問這個做什麼？」他的手一直沒離開流理台邊緣。"}
+},
+deds:{
+ d1:{n:"密室是事後偽造的",need:["c3","c4"],
+   d:"死者的正本鑰匙好端端在外套內袋裡，插在門內側的卻是一把幾乎沒用過的備用鑰匙。\n有人在門被撞開之後，趁亂把備用鑰匙插進了鎖孔。這個房間從來就沒有鎖上過。"},
+ d2:{n:"兇手是拿得到備用鑰匙的人",need:["d1","c6"],
+   d:"備用鑰匙只掛在廚房後場的鑰匙櫃上。\n能不驚動任何人取走它、又能在破門的混亂裡把它插回門上的，只能是這棟房子裡熟門熟路的自己人。"},
+ d3:{n:"真正的案發時間在停電之前",need:["c1","c8"],
+   d:"死亡時間是 21:20 到 21:40，早於 21:40 的跳電，更早於眾人 22:10 聽見的「動靜」。\n那個動靜是做給大家聽的。所有以停電為起點的說法，都晚了半小時。"},
+ d4:{n:"吳建霖的不在場證明是空的",need:["d3","c10"],
+   d:"他的說法從 21:40 跳電之後才開始算，而人在那之前就已經死了。\n他小心翼翼證明的，是命案結束以後的時間。"},
+ d5:{n:"死者明天要說出真正的駕駛",need:["c5","c14"],
+   d:"簡文彥替人頂了二十年的罪，而他決定明天一早就去自首。\n那個真正握著方向盤的人，只剩不到一個晚上。"},
+ d6:{n:"動機成立",need:["d5","d2"],
+   d:"能拿到備用鑰匙的自己人，就是二十年前那晚開車的人。\n簡文彥一開口，他這二十年就全完了。這不是為了錢，是為了不被說出來。"}
+},
+suspects:{
+ s1:{n:"簡佩瑜",r:"28 歲｜死者的女兒",
+   o:"「你要問就問吧。反正你們警察也是這樣，先問最親的那個。」\n她的眼睛是紅的，但沒有哭。",
+   resp:{c5:{say:"「……這是他的字。」\n她看了很久。\n「九點十五我送茶上去，我們吵了一架。他說山莊他要處理掉。我以為他是要賣——原來他是要去自首。」",g:"c12"},
+         c7:{say:"「這個我知道。爸爸上個月開始對帳，一直很生氣。」\n「他說要找建霖叔談，但他沒說要報警。」"},
+         c9:{say:"她掃了一眼就別過頭。\n「那年我八歲。爸爸從看守所出來以後，就變成另一個人了。」"},
+         c3:{say:"「鑰匙？書房的鑰匙他一直放外套裡啊，他很寶貝那間書房。」"}}},
+ s2:{n:"吳建霖",r:"45 歲｜山莊管家兼廚師，年資二十年",
+   o:"「警官，需要什麼你說。老闆的事……我到現在還沒回過神。」\n他一邊講話，一邊把已經很乾淨的流理台又擦了一次。",
+   resp:{c1:{say:"「幾點死的？這……這我怎麼會知道。」\n他停了一下。\n「二十一點四十跳電以後，我一直在廚房收拾。柯小姐那時候還進來要熱水，她看得到我。」",g:"c10"},
+         c9:{say:"「……那是老闆的事。我一個做廚房的，怎麼會知道。」\n「你問這個做什麼？」\n他的手一直沒有離開流理台邊緣。",g:"c15"},
+         c7:{say:"「這個……我承認我有動一點手腳。老闆這禮拜要跟我談。」\n「可是警官，為了這種錢殺人？我在這裡二十年了。」"},
+         c6:{say:"「鑰匙櫃？那都是我在管的。」\n他頓了一下。\n「書房那把……不知道是不是老闆自己拿去了。」"},
+         c3:{say:"「不就是老闆的鑰匙嗎？門是我們一起撞開的，你也在場啊。」"}}},
+ s3:{n:"柯若嵐",r:"34 歲｜住客，自稱旅遊作家",
+   o:"「我只是來寫一篇山區民宿的稿子，遇到這種事。」\n她說話很穩，穩得不像被困在命案現場的人。",
+   resp:{c8:{say:"「停電那時候我摸黑去廚房要熱水，裡面有個人影，我還以為是老闆。」\n「幾點？大概跳電之後五分鐘吧。」",g:"c11"},
+         c9:{say:"她沉默了大約十秒。\n「死的是我姐姐。」\n「那台車是山莊的沒錯，但坐在駕駛座的不是簡文彥——那天晚上他人在台北。我查了二十年。」",g:"c14"},
+         c5:{say:"「他要自首？」\n她的聲音第一次抖了。\n「他要是早二十年寫這封信……」"},
+         c7:{say:"「別人家的帳我沒興趣。」"}}},
+ s4:{n:"鄭士豪",r:"41 歲｜住客，不動產仲介",
+   o:"「我明天一早就要下山的，結果道路斷了、人也死了。」\n「警官，我這種立場最尷尬，你懂吧。」",
+   resp:{c7:{say:"「這種爛帳我看多了。」\n「我這趟就是來簽收購約的，訂金都付了。可是他昨天突然說不賣了，說他有件事得先了結。」",g:"c13"},
+         c5:{say:"「他說的『先了結』就是這個？」\n他笑了一聲。\n「那我損失可大了。但這不代表我會殺他，人死了案子只會更難談。」"},
+         c8:{say:"「跳電那時候我在交誼廳，喝到睡著。醒過來大概十點，燈已經亮了。」\n「沒人幫我作證，我知道。」"}}}
+},
+scenes:{
+ study:{n:"二樓書房",
+  desc:"命案現場。撞開的門還歪在鉸鏈上，地毯被踩得亂七八糟。桌燈是唯一還亮著的東西。",
+  art:'<rect x="30" y="45" width="740" height="290" fill="#241d15"/><path d="M30,335 L770,335 L770,455 L30,455 Z" fill="#1c1710"/><path d="M30,335 H770" stroke="#6b5a3d" stroke-width="2"/>'+
+   '<g stroke="#8a7550" stroke-width="2.4" fill="none" stroke-linecap="round">'+
+   '<rect x="55" y="105" width="115" height="215"/><path d="M55,160 H170 M55,215 H170 M55,270 H170"/>'+
+   '<rect x="225" y="90" width="150" height="115"/><path d="M300,90 V205 M225,147 H375"/>'+
+   '<path d="M240,105 l-8,22 M262,100 l-8,26 M330,108 l-9,24 M352,102 l-8,25" stroke="#5f7f96" stroke-width="1.6"/>'+
+   '<rect x="300" y="248" width="235" height="16"/><path d="M318,264 V330 M517,264 V330 M300,256 H535"/>'+
+   '<rect x="640" y="85" width="115" height="250"/><path d="M652,85 V335"/><circle cx="672" cy="215" r="7"/>'+
+   '<path d="M560,300 V128 M540,132 h40" /><path d="M545,140 q-14,26 -6,58 q18,10 36,0 q8,-32 -6,-58 z" fill="#3b3123"/>'+
+   '<path d="M664,238 v14 M664,252 h9 M664,246 h7" stroke="#c9a34e" stroke-width="3"/>'+
+   '</g>'+
+   '<g stroke="#e6dcc4" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8">'+
+   '<path d="M118,412 q-16,-22 4,-34 q22,-12 34,4 q10,16 30,10 l70,-16 q22,-4 26,10 q4,16 -14,20 l-72,20 q-30,10 -50,4 q-20,-6 -28,-18 z"/>'+
+   '<path d="M156,382 l18,-26 M186,392 l24,-30 M210,420 l16,26 M250,414 l24,22"/></g>'+
+   '<g stroke="#c9a34e" stroke-width="2.4" fill="none"><path d="M312,404 q-14,-2 -14,-16 h28 q0,14 -14,16 z M312,404 v10 M300,414 h24"/><path d="M298,392 q-10,0 -10,-8 M326,392 q10,0 10,-8"/></g>'+
+   '<path d="M382,236 l58,-6 l4,26 l-58,7 z" fill="#e8dcbe" stroke="#8a7550" stroke-width="1.4"/><path d="M390,244 h40 M390,252 h34" stroke="#9a8258" stroke-width="1.2"/>'+
+   '<ellipse cx="430" cy="250" rx="130" ry="60" fill="#e8c46a" opacity=".07"/>',
+  hots:[{id:"c1",x:196,y:404,l:"屍體"},{id:"c2",x:320,y:432,l:"獎盃"},{id:"c3",x:668,y:243,l:"門上的鑰匙"},{id:"c4",x:560,y:172,l:"外套"},{id:"c5",x:412,y:243,l:"桌上的信"}],
+  people:[]},
+ kitchen:{n:"廚房後場",
+  desc:"油煙味還沒散。所有東西都擦得發亮——亮到有點刻意。後門通往柴房，門閂從裡面拴著。",
+  art:'<rect x="30" y="45" width="740" height="290" fill="#201c15"/><path d="M30,335 H770 V455 H30 Z" fill="#191510"/><path d="M30,335 H770" stroke="#6b5a3d" stroke-width="2"/>'+
+   '<g stroke="#8a7550" stroke-width="2.4" fill="none" stroke-linecap="round">'+
+   '<rect x="50" y="235" width="270" height="18"/><path d="M50,253 V330 H320 V253 M140,253 V330 M230,253 V330"/>'+
+   '<rect x="55" y="95" width="120" height="80"/><rect x="185" y="95" width="120" height="80"/>'+
+   '<ellipse cx="120" cy="235" rx="34" ry="9"/><path d="M100,235 q20,-24 40,0" />'+
+   '<rect x="345" y="285" width="215" height="16"/><path d="M362,301 V335 M543,301 V335"/>'+
+   '<rect x="615" y="140" width="135" height="115"/><path d="M615,168 H750" />'+
+   '<path d="M636,196 v-14 M666,196 v-14 M696,196 v-14 M726,196 v-14 M636,232 v-14 M696,232 v-14 M726,232 v-14" stroke="#c9a34e" stroke-width="2.6"/>'+
+   '<path d="M666,224 v-6" stroke="#7a6642" stroke-width="2.6" stroke-dasharray="3 3"/>'+
+   '<rect x="420" y="90" width="110" height="120"/><path d="M475,90 V210"/>'+
+   '</g>'+
+   '<path d="M390,272 l64,-4 l3,20 l-64,5 z" fill="#e2d5b4" stroke="#8a7550" stroke-width="1.3"/><path d="M398,280 h44 M398,288 h36" stroke="#a08a5e" stroke-width="1.2"/>'+
+   '<ellipse cx="200" cy="240" rx="150" ry="70" fill="#e8c46a" opacity=".05"/>',
+  hots:[{id:"c6",x:683,y:200,l:"鑰匙櫃"},{id:"c7",x:420,y:277,l:"一疊單據"}],
+  people:[{id:"s2",x:250,y:352}]},
+ lounge:{n:"一樓交誼廳",
+  desc:"壁爐燒到剩灰。落地窗被風打得整片在震，玻璃上全是水痕。牆邊那面總電箱門沒關好。",
+  art:'<rect x="30" y="45" width="740" height="290" fill="#221c14"/><path d="M30,335 H770 V455 H30 Z" fill="#1a1610"/><path d="M30,335 H770" stroke="#6b5a3d" stroke-width="2"/>'+
+   '<g stroke="#8a7550" stroke-width="2.4" fill="none" stroke-linecap="round">'+
+   '<rect x="55" y="170" width="150" height="165"/><path d="M80,335 V240 q50,-40 100,0 v95" />'+
+   '<path d="M95,300 q12,-26 30,-6 q16,-24 34,4" stroke="#b6613a" stroke-width="2"/>'+
+   '<rect x="285" y="268" width="205" height="45" rx="6"/><path d="M285,286 H490 M320,268 V313 M455,268 V313"/><path d="M300,313 v20 M475,313 v20"/>'+
+   '<rect x="330" y="240" width="115" height="22" rx="4"/>'+
+   '<rect x="245" y="88" width="270" height="130"/><path d="M380,88 V218 M245,153 H515"/>'+
+   '<path d="M262,100 q10,40 -4,66 M300,96 q12,44 -2,72 M420,100 q10,42 -4,68 M470,94 q12,46 -4,74" stroke="#5f7f96" stroke-width="1.6"/>'+
+   '<rect x="620" y="240" width="130" height="16"/><path d="M634,256 V335 M736,256 V335"/>'+
+   '<rect x="628" y="105" width="105" height="88"/><path d="M628,105 l-16,-8 v88 l16,8" /><path d="M660,132 v12 M680,132 v12 M700,132 v12 M660,164 v12 M680,164 v12 M700,164 v12" stroke="#c9a34e" stroke-width="2.4"/>'+
+   '</g><ellipse cx="130" cy="300" rx="110" ry="70" fill="#d4762e" opacity=".08"/>',
+  hots:[{id:"c8",x:680,y:150,l:"總電箱"}],
+  people:[{id:"s4",x:200,y:360},{id:"s3",x:585,y:352}]},
+ hall:{n:"二樓走廊",
+  desc:"走廊盡頭的窗滲了水，地上一小灘。客房的門都關著。行李被匆忙丟在牆邊，還沒有人來得及收。",
+  art:'<rect x="30" y="45" width="740" height="290" fill="#1e1a13"/><path d="M30,335 H770 V455 H30 Z" fill="#17130e"/><path d="M30,335 H770" stroke="#6b5a3d" stroke-width="2"/>'+
+   '<g stroke="#8a7550" stroke-width="2.4" fill="none" stroke-linecap="round">'+
+   '<path d="M30,60 L250,120 V320 L30,392 Z"/><path d="M250,120 L470,152 V300 L250,320 Z" />'+
+   '<rect x="300" y="170" width="90" height="130"/><circle cx="378" cy="238" r="5"/>'+
+   '<rect x="120" y="150" width="100" height="160"/><circle cx="208" cy="232" r="5"/>'+
+   '<rect x="530" y="120" width="150" height="120"/><path d="M605,120 V240 M530,180 H680"/>'+
+   '<path d="M548,132 q10,38 -4,62 M580,128 q12,42 -2,68 M640,134 q10,40 -4,64" stroke="#5f7f96" stroke-width="1.6"/>'+
+   '<rect x="500" y="260" width="200" height="14"/><path d="M515,274 V335 M685,274 V335"/>'+
+   '<rect x="150" y="330" width="105" height="72" rx="5"/><path d="M150,360 H255 M195,330 v-14 q10,-10 20,0 v14"/>'+
+   '</g><path d="M600,338 q30,10 60,2" stroke="#5f7f96" stroke-width="3" fill="none" opacity=".5"/>'+
+   '<ellipse cx="400" cy="240" rx="180" ry="120" fill="#e8c46a" opacity=".04"/>',
+  hots:[{id:"c9",x:202,y:362,l:"行李箱"}],
+  people:[{id:"s1",x:420,y:352}]}
+},
+methods:[
+ {id:"m1",t:"兇手在眾人撞開門之後，才把備用鑰匙插進門內側——密室是事後偽造的"},
+ {id:"m2",t:"兇手從窗戶進出，再從外面用細繩把窗閂拉上"},
+ {id:"m3",t:"兇手用釣魚線穿過門縫，從走廊轉動內側的鑰匙"},
+ {id:"m4",t:"根本沒有兇手，死者自己反鎖後失足撞上桌角"}
+],
+motives:[
+ {id:"v1",t:"為了掩蓋長期虛報採購、侵吞的十幾萬"},
+ {id:"v2",t:"為了阻止死者自首，說出二十年前肇事逃逸真正的駕駛"},
+ {id:"v3",t:"為了阻止死者把山莊賣掉"},
+ {id:"v4",t:"為二十年前那場車禍，向死者復仇"}
+]
+};
+const K=["s2","m1","v2","d4","d1","d6"];
+const NEUTRAL=[
+ "他看了一眼，搖搖頭。「這個我沒印象。」",
+ "「這跟我有什麼關係嗎？」",
+ "她只是把東西推回來，沒有說話。",
+ "「警官，你要問的應該不是這個吧。」"
+];
+/* ========= 引擎 ========= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const CLUE_TOTAL=Object.keys(CASE.clues).length, DED_TOTAL=Object.keys(CASE.deds).length;
+let S={};
+
+function reset(){
+  S={found:new Set(),ded:new Set(),searched:new Set(),shown:new Set(),
+     sel:[],scene:"study",tab:"clue",asked:null,over:false};
+}
+function screen(id){$$(".screen").forEach(s=>s.classList.remove("on"));$("#"+id).classList.add("on");}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200);}
+
+/* 無痕模式／嵌入頁面存取 localStorage 會丟例外，包起來 */
+const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---- 封面 ---- */
+const best=LS.g("wupingBest");
+if(best) $("#bestRank").textContent="上次偵辦結果：評價 "+best;
+$("#startBtn").onclick=()=>{reset();introIdx=0;renderIntro();screen("introScreen");};
+
+/* ---- 開場 ---- */
+let introIdx=0;
+function renderIntro(){
+  $("#introText").innerHTML=INTRO[introIdx];
+  $("#introPg").textContent=(introIdx+1)+" / "+INTRO.length;
+  $("#introNext").textContent=introIdx===INTRO.length-1?"開始偵辦":"繼續 →";
+}
+$("#introNext").onclick=()=>{
+  if(introIdx<INTRO.length-1){introIdx++;renderIntro();}
+  else{screen("gameScreen");document.body.classList.add("m-scene");renderAll();}
+};
+
+/* ---- 場景 ---- */
+function renderTabs(){
+  $("#sceneTabs").innerHTML=Object.keys(CASE.scenes).map(k=>{
+    const sc=CASE.scenes[k];
+    const left=sc.hots.filter(h=>!S.searched.has(h.id)).length;
+    return '<button data-k="'+k+'" class="'+(k===S.scene?"on":"")+'">'+sc.n+(left?' <span class="dot">●</span>':'')+'</button>';
+  }).join("");
+  $$("#sceneTabs button").forEach(b=>b.onclick=()=>{S.scene=b.dataset.k;renderScene();renderTabs();});
+}
+function renderScene(){
+  const sc=CASE.scenes[S.scene];
+  let h='<svg viewBox="0 0 800 470" preserveAspectRatio="xMidYMid meet"><defs><filter id="rough">'+
+    '<feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="9" result="n"/>'+
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>'+
+    '<g filter="url(#rough)">'+sc.art+'</g>';
+  sc.hots.forEach(o=>{
+    const done=S.searched.has(o.id);
+    h+='<g class="hot'+(done?" done":"")+'" data-c="'+o.id+'">'+
+       '<circle class="ring'+(done?"":" pulse")+'" cx="'+o.x+'" cy="'+o.y+'" r="16"/>'+
+       '<text class="tip" x="'+o.x+'" y="'+(o.y-26)+'" text-anchor="middle">'+(done?"✓ ":"")+o.l+'</text></g>';
+  });
+  sc.people.forEach(p=>{
+    const sp=CASE.suspects[p.id];
+    h+='<g class="person" data-s="'+p.id+'" transform="translate('+p.x+','+p.y+')">'+
+       '<g class="pbody" stroke="#c9b68d" stroke-width="2.4" fill="none" stroke-linecap="round">'+
+       '<circle cx="0" cy="-60" r="13"/><path d="M0,-47 V-10 M0,-40 l-17,23 M0,-40 l17,23 M0,-10 l-13,32 M0,-10 l13,32"/></g>'+
+       '<text class="plabel" y="42">'+sp.n+'</text></g>';
+  });
+  h+='</svg>';
+  $("#sceneBox").innerHTML=h;
+  $("#sceneDesc").textContent=sc.desc;
+  $$("#sceneBox .hot").forEach(g=>g.onclick=()=>search(g.dataset.c));
+  $$("#sceneBox .person").forEach(g=>g.onclick=()=>openAsk(g.dataset.s));
+}
+function search(cid){
+  if(S.searched.has(cid)){toast("這裡已經看過了。");return;}
+  S.searched.add(cid);
+  gain(cid);
+  renderScene();renderTabs();
+}
+function gain(cid){
+  if(S.found.has(cid))return false;
+  S.found.add(cid);
+  const c=CASE.clues[cid];
+  toast("取得線索："+c.n);
+  S.tab="clue";renderNB();
+  return true;
+}
+
+/* ---- 問話 ---- */
+function openAsk(sid){
+  S.asked=sid;
+  const sp=CASE.suspects[sid];
+  $("#askName").textContent=sp.n;
+  $("#askRole").textContent=sp.r;
+  $("#askSpeech").className="speech";
+  $("#askSpeech").innerHTML=sp.o;
+  renderEv();
+  $("#askMask").classList.add("on");
+}
+function renderEv(){
+  const list=[...S.found].filter(c=>CASE.clues[c].t==="物證");
+  $("#askEv").innerHTML=list.length?list.map(c=>{
+    const used=S.shown.has(S.asked+":"+c);
+    return '<button class="ev-chip'+(used?" used":"")+'" data-c="'+c+'">'+CASE.clues[c].n+'</button>';
+  }).join(""):'<span style="font-size:13.5px;color:var(--ink3)">你手上還沒有任何可以拿給他看的東西。先去現場找找。</span>';
+  $$("#askEv .ev-chip").forEach(b=>b.onclick=()=>present(b.dataset.c));
+}
+function present(cid){
+  const sp=CASE.suspects[S.asked];
+  S.shown.add(S.asked+":"+cid);
+  const r=sp.resp&&sp.resp[cid];
+  const sq=$("#askSpeech");
+  sq.className="speech new";
+  if(r){
+    sq.innerHTML=r.say;
+    if(r.g&&!S.found.has(r.g)){S.found.add(r.g);toast("取得證詞："+CASE.clues[r.g].n);S.tab="clue";renderNB();}
+  }else{
+    sq.innerHTML=NEUTRAL[Math.floor(Math.random()*NEUTRAL.length)];
+  }
+  renderEv();updateProg();
+}
+$("#askClose").onclick=()=>$("#askMask").classList.remove("on");
+$("#askMask").onclick=e=>{if(e.target.id==="askMask")$("#askMask").classList.remove("on");};
+
+/* ---- 筆記本 ---- */
+function cardHTML(id,isDed){
+  const o=isDed?CASE.deds[id]:CASE.clues[id];
+  const cls=isDed?"t-deduction":(o.t==="證詞"?"t-testimony":"t-evidence");
+  const tag=isDed?"推論":o.t;
+  return '<div class="card '+cls+(S.sel.includes(id)?" sel":"")+'" data-id="'+id+'">'+
+    '<span class="tag">'+tag+'</span><h4>'+o.n+'</h4><p>'+o.d.replace(/\n/g,"<br>")+'</p></div>';
+}
+function renderNB(){
+  $("#tabClue").classList.toggle("on",S.tab==="clue");
+  $("#tabDed").classList.toggle("on",S.tab==="ded");
+  const body=$("#nbBody");
+  if(S.tab==="clue"){
+    const list=[...S.found];
+    body.innerHTML=list.length?list.map(c=>cardHTML(c,false)).join(""):
+      '<div class="empty">還沒有任何線索。<br>去現場點紅圈搜證，或把證物拿給人看。</div>';
+  }else{
+    const list=[...S.ded];
+    body.innerHTML=list.length?list.map(d=>cardHTML(d,true)).join(""):
+      '<div class="empty">還沒推出任何結論。<br>在「線索」頁選兩張卡，按下面的按鈕試著兜在一起。</div>';
+  }
+  $$("#nbBody .card").forEach(el=>el.onclick=()=>toggleSel(el.dataset.id));
+  updateProg();
+}
+function toggleSel(id){
+  const i=S.sel.indexOf(id);
+  if(i>=0)S.sel.splice(i,1);
+  else{if(S.sel.length>=2)S.sel.shift();S.sel.push(id);}
+  renderNB();
+}
+function updateProg(){
+  const cn=S.found.size,dn=S.ded.size;
+  $("#clueNum").textContent=cn+"/"+CLUE_TOTAL;
+  $("#dedNum").textContent=dn+"/"+DED_TOTAL;
+  $("#clueBar").style.width=(cn/CLUE_TOTAL*100)+"%";
+  $("#dedBar").style.width=(dn/DED_TOTAL*100)+"%";
+  const btn=$("#combineBtn");
+  btn.disabled=S.sel.length!==2;
+  btn.textContent=S.sel.length===2?"把這兩件事兜在一起":"選兩張卡進行推論（"+S.sel.length+"/2）";
+  $("#hintLine").textContent=S.sel.length===2?"確定它們有關係？":"提示：推論卡本身也可以再拿去跟別的卡對撞。";
+}
+$("#tabClue").onclick=()=>{S.tab="clue";renderNB();};
+$("#tabDed").onclick=()=>{S.tab="ded";renderNB();};
+
+/* ---- 推論 ---- */
+$("#combineBtn").onclick=()=>{
+  const [a,b]=S.sel;
+  const hit=Object.keys(CASE.deds).find(k=>{
+    if(S.ded.has(k))return false;
+    const n=CASE.deds[k].need;
+    return (n[0]===a&&n[1]===b)||(n[0]===b&&n[1]===a);
+  });
+  if(!hit){
+    const dup=Object.keys(CASE.deds).find(k=>{const n=CASE.deds[k].need;return S.ded.has(k)&&((n[0]===a&&n[1]===b)||(n[0]===b&&n[1]===a));});
+    toast(dup?"這個結論你已經想過了。":"這兩件事湊不出什麼。");
+    return;
+  }
+  S.ded.add(hit);
+  const nm=x=>(CASE.clues[x]||CASE.deds[x]).n;
+  $("#fxA").textContent=nm(a);$("#fxB").textContent=nm(b);
+  $("#fxOut").innerHTML=cardHTML(hit,true).replace(' sel','');
+  $("#fxStr").classList.remove("go");$("#fxOut").classList.remove("go");
+  $("#combineFx").classList.add("on");
+  void $("#fxStr").offsetWidth;
+  $("#fxStr").classList.add("go");$("#fxOut").classList.add("go");
+  S.sel=[];
+};
+$("#fxClose").onclick=()=>{$("#combineFx").classList.remove("on");S.tab="ded";renderNB();};
+
+/* ---- 指認 ---- */
+$("#accuseBtn").onclick=()=>{
+  $("#accWarn").innerHTML="現在只有你一個人能辦這個案子，而且<b>只有一次機會</b>。<br>指認出去就收不回來了——三段都要對，而且每一段都得拿得出依據。";
+  const deds=[...S.ded];
+  const opt=list=>list.map(o=>'<option value="'+o.id+'">'+o.t+'</option>').join("");
+  const basis=deds.length?'<option value="">（無法提出依據）</option>'+deds.map(d=>'<option value="'+d+'">'+CASE.deds[d].n+'</option>').join(""):'<option value="">（你手上沒有任何推論）</option>';
+  $("#accForm").innerHTML=
+   '<div class="acc-block"><label>① 兇手是誰</label><select id="aS"><option value="">請選擇</option>'+
+     Object.keys(CASE.suspects).map(k=>'<option value="'+k+'">'+CASE.suspects[k].n+'（'+CASE.suspects[k].r.split("｜")[1]+'）</option>').join("")+'</select>'+
+     '<div class="basis">依據</div><select id="bS">'+basis+'</select></div>'+
+   '<div class="acc-block"><label>② 密室是怎麼做出來的</label><select id="aM"><option value="">請選擇</option>'+opt(CASE.methods)+'</select>'+
+     '<div class="basis">依據</div><select id="bM">'+basis+'</select></div>'+
+   '<div class="acc-block"><label>③ 為什麼要殺他</label><select id="aV"><option value="">請選擇</option>'+opt(CASE.motives)+'</select>'+
+     '<div class="basis">依據</div><select id="bV">'+basis+'</select></div>';
+  $("#accuseModal").classList.add("on");
+};
+$("#accCancel").onclick=()=>$("#accuseModal").classList.remove("on");
+$("#accSubmit").onclick=()=>{
+  const a=[$("#aS").value,$("#aM").value,$("#aV").value];
+  if(a.some(x=>!x)){toast("三段都要指認，不能留空。");return;}
+  const b=[$("#bS").value,$("#bM").value,$("#bV").value];
+  const right=a[0]===K[0]&&a[1]===K[1]&&a[2]===K[2];
+  const bOK=b[0]===K[3]&&b[1]===K[4]&&b[2]===K[5];
+  const full=S.found.size===CLUE_TOTAL&&S.ded.size===DED_TOTAL;
+  $("#accuseModal").classList.remove("on");
+  ending(right,right?(bOK&&full?"S":bOK?"A":"B"):"C",a);
+};
+
+/* ---- 結局 ---- */
+const WIN_BODY=
+"「吳先生。」你叫住他。「二十年前那台車，是你開的。」\n\n"+
+"廚房的抹布停在流理台上。\n\n"+
+"他先是笑，說警官你別開玩笑。然後你把那把插在門上的備用鑰匙放到桌上，"+
+"再把死者外套裡那把磨到發鈍的正本放在旁邊。兩把鑰匙躺在一起，誰都看得出來哪一把是二十年來每天在用的。\n\n"+
+"「門從來沒有鎖過。」你說。「是你在大家撞開門、亂成一團的時候，把備用鑰匙插上去的。」\n"+
+"「你的不在場證明從二十一點四十開始算——可是他二十一點三十就已經死了。你這麼在意時間，是因為你知道時間是唯一能救你的東西。」\n\n"+
+"他終於不再擦那張桌子。\n\n"+
+"「他說他要去自首。」他的聲音很低。「二十年前那晚，他明明人在台北……他替我扛的。他說他扛得動。」\n"+
+"「那我這二十年算什麼？他一句話就要還回去，那我這二十年算什麼？」\n\n"+
+"天亮的時候，山下的搶通隊把路挖開了。柯若嵐站在門口看著車開下去，沒有哭。\n"+
+"她姐姐等了二十年，等到的不是簡文彥。\n\n"+
+"雨停了。霧屏山莊在陽光下看起來，只是一棟很舊的房子。";
+const LOSE_BODY=
+"你說出那個名字的瞬間，房間裡安靜了兩秒。\n然後——什麼都沒有發生。\n\n"+
+"沒有崩潰，沒有自白。只有一句「警官，你有證據嗎」。\n"+
+"你沒有。你手上那些東西，兜不成一條完整的線。\n\n"+
+"天亮後道路搶通，警方上山。門是從裡面鎖的，鑰匙插在內側，四個人各自有各自的說法。\n"+
+"三個月後，全案以意外結案：屋主於暴風夜自行反鎖書房，失足撞及桌角致死。\n\n"+
+"── 真相 ──\n\n"+
+"兇手是<b>吳建霖</b>。二十年前那場肇事逃逸，坐在駕駛座上的是他，簡文彥替他頂了罪。\n"+
+"那天晚上簡文彥告訴他，自己明天一早要去警局說出真相。二十一點三十，爭執中他抓起獎盃。\n\n"+
+"門根本沒有鎖過。他從廚房鑰匙櫃取走備用鑰匙，把門從外面帶上，在二十二點十分喊了那一聲「老闆房間鎖著」，"+
+"再趁撞門的混亂把鑰匙插進內側鎖孔。他的不在場證明從二十一點四十的跳電開始算——那時候人早就死了。\n\n"+
+"那疊被塗改的採購單據是真的，但那不是他殺人的理由。\n他不是為了十幾萬，是為了不被說出來。\n\n"+
+"隔年冬天，霧屏山莊換了新的主人。";
+function ending(ok,rank,a){
+  S.over=true;
+  $("#endRank").textContent=rank;
+  $("#endRank").className="rank "+(ok?"ok":"no");
+  $("#endVerdict").textContent=ok?"真相大白":"真兇逍遙法外";
+  let extra="";
+  if(ok&&rank!=="S")extra="\n\n──\n"+(rank==="B"
+    ?"（你指對了人，但拿出來的依據不完全對得上。檢察官皺了很久的眉頭。）"
+    :"（還有一些線索你沒有翻出來。再走一次，也許看得到更多。）");
+  if(!ok){
+    const nm=CASE.suspects[a[0]];
+    extra="\n\n你指認的是："+nm.n+"。";
+  }
+  $("#endBody").innerHTML=(ok?WIN_BODY:LOSE_BODY+extra)+(ok?extra:"");
+  const order={S:4,A:3,B:2,C:1},cur=LS.g("wupingBest");
+  if(!cur||order[rank]>order[cur])LS.s("wupingBest",rank);
+  screen("endScreen");
+  $("#endScreen").scrollTop=0;
+}
+$("#endReplay").onclick=()=>{reset();screen("gameScreen");renderAll();};
+$("#endTitle").onclick=()=>{const b=LS.g("wupingBest");if(b)$("#bestRank").textContent="上次偵辦結果：評價 "+b;screen("titleScreen");};
+
+/* ---- 手機分頁 ---- */
+$("#mScene").onclick=()=>{document.body.classList.add("m-scene");document.body.classList.remove("m-note");$("#mScene").classList.add("on");$("#mNote").classList.remove("on");};
+$("#mNote").onclick=()=>{document.body.classList.add("m-note");document.body.classList.remove("m-scene");$("#mNote").classList.add("on");$("#mScene").classList.remove("on");};
+
+function renderAll(){renderTabs();renderScene();renderNB();}
+reset();
+</script>
