@@ -1,34 +1,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>霧屏山莊殺人事件</title>
-<meta name="description" content="颱風夜，山莊主人死在反鎖的書房裡。四個受困者，十五分鐘，你只能指認一次。">
+<title>渡鴉莊園殺人事件</title>
+<meta name="description" content="1928年冬，暴風雪封山。莊園主人死在反鎖的書房裡。四名受困者，十五分鐘，你只能指認一次。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="霧屏山莊殺人事件｜推理遊戲">
-<meta property="og:description" content="颱風夜，山莊主人死在反鎖的書房裡。四個受困者，十五分鐘，你只能指認一次。">
-<meta name="theme-color" content="#2a2318">
+<meta property="og:title" content="渡鴉莊園殺人事件｜推理遊戲">
+<meta property="og:description" content="1928年冬，暴風雪封山。莊園主人死在反鎖的書房裡。四名受困者，十五分鐘，你只能指認一次。">
+<meta name="theme-color" content="#0a0810">
 <!--
   ============================================================
-   霧屏山莊殺人事件 — 單檔偵探推理遊戲
-   ⚠ 往下捲有雷。案件資料在 CASE 物件，最終答案在 SOLUTION（已編碼）。
+   渡鴉莊園殺人事件 — 單檔偵探推理遊戲
+   ⚠ 往下捲有雷。案件資料在 CASE 物件，答案鍵在 K。
   ============================================================
 -->
 <style>
 :root{
-  --paper:#e9dcbe; --paper2:#dfd0ac; --paper3:#cdba91;
-  --ink:#2c2118; --ink2:#5d4c38; --ink3:#8b7757;
-  --red:#a5322a; --red2:#c8503f; --green:#4a6b3a;
+  /* 羊皮紙（筆記本／卷宗） */
+  --paper:#ece0c4; --paper2:#ddcda6; --paper3:#c3ab7e;
+  --ink:#241a15; --ink2:#57402c; --ink3:#8a6f4e;
+  /* 哥德莊園 */
+  --void:#080610; --wall:#171020; --wall2:#241733; --wood:#2a1a16;
+  --wine:#6d1f2c; --wine2:#9b3040;
+  --gold:#c8a24a; --gold-lt:#f0d78f; --gold-dk:#8a6d24;
+  --red:#8c2230; --red2:#b8404e; --green:#4f6b3c;
   --tape:rgba(212,196,158,.85);
-  --shadow:0 6px 18px rgba(60,42,20,.28);
+  --shadow:0 10px 34px rgba(0,0,0,.62);
+  --glow:0 0 22px rgba(200,162,74,.30);
   --serif:"Noto Serif TC","Songti TC","STSong","PMingLiU","Times New Roman",serif;
-  --mono:"Courier New",ui-monospace,"Noto Sans TC",monospace;
+  --mono:"Didot","Bodoni 72","Playfair Display","Times New Roman",serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{
   margin:0;font-family:var(--serif);color:var(--ink);
-  background:#2a2318;
+  background:var(--void);
   background-image:
-    radial-gradient(ellipse at 50% 0%,#3b3122 0%,#221c13 70%);
+    radial-gradient(ellipse 90% 60% at 50% -10%,rgba(200,162,74,.13),transparent 60%),
+    radial-gradient(ellipse at 50% 40%,#241733 0%,#0d0916 60%,#060409 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='96'%3E%3Cg fill='none' stroke='%23c8a24a' stroke-width='1' opacity='0.5'%3E%3Cpath d='M32 8 C42 20 42 28 32 40 C22 28 22 20 32 8Z'/%3E%3Cpath d='M0 56 C10 68 10 76 0 88 M64 56 C54 68 54 76 64 88'/%3E%3Ccircle cx='32' cy='24' r='2.5'/%3E%3Ccircle cx='0' cy='72' r='2.5'/%3E%3Ccircle cx='64' cy='72' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-blend-mode:screen,normal,overlay;
   overflow:hidden;
 }
 .grain::after{
@@ -240,6 +249,21 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .end-card .verdict{text-align:center;font-size:20px;letter-spacing:.22em;margin:6px 0 20px}
 .end-card .body{font-size:16px;line-height:2.15;white-space:pre-wrap;border-top:1px dashed var(--ink3);border-bottom:1px dashed var(--ink3);padding:18px 0;max-height:58vh;overflow:auto}
 .end-card .body b{color:var(--red)}
+/* 偵查回顧 */
+.review{margin-top:22px;border-top:3px double var(--ink3);padding-top:18px}
+.review h4{margin:0 0 10px;font-size:16px;letter-spacing:.16em;color:var(--ink)}
+.rv-sec{margin-bottom:18px}
+.rv-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.rv-tbl th,.rv-tbl td{text-align:left;padding:7px 9px;border-bottom:1px solid rgba(90,66,32,.28);vertical-align:top;line-height:1.7}
+.rv-tbl th{font-size:12.5px;letter-spacing:.1em;color:var(--ink3);font-weight:400;white-space:nowrap}
+.rv-yes{color:var(--green);font-weight:700}
+.rv-no{color:var(--red);font-weight:700}
+.rv-list{list-style:none;margin:0;padding:0}
+.rv-list li{font-size:14px;line-height:1.85;padding:6px 0 6px 20px;position:relative;border-bottom:1px dotted rgba(90,66,32,.3)}
+.rv-list li::before{content:"✕";position:absolute;left:0;color:var(--red);font-size:12px;top:8px}
+.rv-list li.got::before{content:"✓";color:var(--green)}
+.rv-list .where{color:var(--ink3);font-size:12.5px;display:block}
+.rv-ok{font-size:14.5px;line-height:1.9;color:var(--green)}
 .end-foot{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
 
 /* toast */
@@ -276,23 +300,191 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   .scene-desc{font-size:15px;max-height:none;flex:0 0 auto}
   .pane-left{padding:10px 10px 14px}
 }
+
+/* ================= 哥德莊園視覺層 ================= */
+/* 金線裝飾角（共用） */
+.gilt{position:relative}
+.gilt::before,.gilt::after{
+  content:"";position:absolute;width:34px;height:34px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cg fill='none' stroke='%23c8a24a' stroke-width='1.6'%3E%3Cpath d='M2 32 V12 Q2 2 12 2 H32'/%3E%3Cpath d='M6 32 V14 Q6 6 14 6 H32'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%23c8a24a'/%3E%3C/svg%3E") no-repeat;
+}
+.gilt::before{top:5px;left:5px}
+.gilt::after{bottom:5px;right:5px;transform:rotate(180deg)}
+
+/* 紙張：羊皮紙＋金邊 */
+.paper{
+  background:linear-gradient(158deg,#f2e8cf 0%,#e6d7b2 46%,#d7c39a 100%);
+  border:1px solid var(--gold-dk);
+  box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,248,228,.5),inset 0 0 70px rgba(120,86,40,.2);
+}
+
+/* 封面：燙金銘牌 */
+.folder{border:1px solid var(--gold-dk);padding:48px 40px 36px}
+.folder .tab{background:linear-gradient(180deg,#c8a24a,#8a6d24);border-radius:4px 10px 0 0}
+.folder h1{
+  font-size:clamp(30px,7.2vw,52px);letter-spacing:.14em;
+  background:linear-gradient(180deg,#6b4f16 0%,#a8862f 42%,#e8cf86 62%,#8a6d24 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 1px 0 rgba(255,255,255,.25);
+}
+.folder .sub{color:var(--gold-dk);letter-spacing:.3em}
+.folder .line{height:0;border-top:1px solid var(--gold-dk);border-bottom:1px solid rgba(200,162,74,.35);background:none;opacity:1}
+/* 火漆印 */
+.stamp{
+  border:none;color:#f6e7c8;background:radial-gradient(circle at 34% 30%,#b8404e,#6d1f2c 62%,#4a1119);
+  border-radius:50%;width:74px;height:74px;line-height:74px;padding:0;text-align:center;
+  font-size:15px;letter-spacing:.14em;box-shadow:0 5px 14px rgba(0,0,0,.55),inset 0 -3px 8px rgba(0,0,0,.4),inset 0 3px 8px rgba(255,255,255,.16);
+  transform:rotate(-8deg);opacity:1;
+}
+
+/* 按鈕：金邊 */
+.btn{
+  background:linear-gradient(180deg,#f0e5c9,#d9c69c);border:1px solid var(--gold-dk);
+  box-shadow:0 2px 0 rgba(90,66,20,.45),inset 0 1px 0 rgba(255,255,255,.6);
+  letter-spacing:.1em;
+}
+.btn:hover{background:linear-gradient(180deg,#f8f0da,#e3d2aa);box-shadow:0 3px 0 rgba(90,66,20,.5),var(--glow)}
+.btn.red{
+  background:linear-gradient(180deg,#9b3040,#6d1f2c);color:#f4e3c4;border-color:#3f0d14;
+  box-shadow:0 2px 0 #3f0d14,inset 0 1px 0 rgba(255,255,255,.18);
+}
+.btn.red:hover{background:linear-gradient(180deg,#b8404e,#7d2534);box-shadow:0 3px 0 #3f0d14,0 0 20px rgba(155,48,64,.5)}
+
+/* 頂欄：深木＋黃銅 */
+.topbar{
+  background:linear-gradient(180deg,#241a2e,#120c1a);border-bottom:1px solid var(--gold-dk);
+  color:var(--gold-lt);box-shadow:0 3px 14px rgba(0,0,0,.6);
+}
+.topbar .ttl{letter-spacing:.24em;color:var(--gold-lt);text-shadow:0 0 12px rgba(200,162,74,.4)}
+.topbar .clock{color:#9a7f52;letter-spacing:.14em}
+.mtabs button{background:#1d1428;border:1px solid var(--gold-dk);color:var(--gold-lt)}
+.mtabs button.on{background:linear-gradient(180deg,#c8a24a,#8a6d24);color:#1a1206;font-weight:700}
+
+/* 場景分頁：黃銅門牌 */
+.scene-tabs button{
+  background:linear-gradient(180deg,#2b1f38,#1a1226);border:1px solid var(--gold-dk);
+  color:#c2a76e;letter-spacing:.12em;
+}
+.scene-tabs button:hover{color:var(--gold-lt);box-shadow:var(--glow)}
+.scene-tabs button.on{
+  background:linear-gradient(180deg,#e8cf86,#a8862f);color:#1a1206;font-weight:700;
+  box-shadow:0 0 16px rgba(200,162,74,.45);
+}
+.scene-tabs button .dot{color:var(--wine2)}
+
+/* 場景畫框：整幅畫掛在牆上 */
+.scene-box{
+  border:none;background:var(--void);
+  padding:13px;
+  background-image:linear-gradient(150deg,#8a6d24,#e8cf86 18%,#7a5c1c 38%,#f0d78f 56%,#6b4f16 78%,#c8a24a 100%);
+  box-shadow:0 16px 40px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,240,200,.35);
+}
+.scene-box svg{
+  box-shadow:inset 0 0 0 2px #2a1a16,inset 0 0 90px rgba(0,0,0,.85);
+  background:var(--void);
+}
+.scene-wrap{position:relative}
+/* 畫框內暗角 */
+.scene-box::after{
+  content:"";position:absolute;inset:13px;pointer-events:none;
+  background:radial-gradient(ellipse 72% 68% at 50% 45%,transparent 42%,rgba(4,2,8,.72) 100%);
+}
+
+/* 場景說明：燙金襯底 */
+.scene-desc{
+  background:linear-gradient(180deg,rgba(240,231,205,.96),rgba(226,212,176,.96));
+  border-left:4px solid var(--wine);border-top:1px solid var(--gold-dk);
+  box-shadow:0 6px 20px rgba(0,0,0,.5);
+}
+
+/* 筆記本：皮革封裡的羊皮紙 */
+.pane-right{
+  background:linear-gradient(160deg,#f0e6cd,#ddcda6);
+  border-left:none;
+  box-shadow:-14px 0 34px rgba(0,0,0,.55),inset 5px 0 0 var(--wine),inset 9px 0 0 var(--gold);
+}
+.nb-head{border-bottom:1px solid var(--gold-dk);padding-left:22px}
+.nb-head h2{letter-spacing:.24em;color:var(--ink)}
+.nb-head h2::after{content:"　❧";color:var(--wine);font-size:14px}
+.nb-tabs,.nb-body,.nb-foot{padding-left:22px}
+.nb-tabs button.on{border-bottom-color:var(--wine)}
+.nb-foot{border-top:1px solid var(--gold-dk)}
+.bar{border-color:var(--gold-dk);background:rgba(90,66,32,.18)}
+.bar i{background:linear-gradient(90deg,#8c2230,#b8404e)}
+.bar.d i{background:linear-gradient(90deg,#8a6d24,#e8cf86)}
+
+/* 線索卡：羊皮紙＋火漆 */
+.card{
+  background:linear-gradient(158deg,#f6eed8,#e4d4ae);
+  border:1px solid rgba(138,109,36,.55);
+  box-shadow:2px 4px 10px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,250,232,.55);
+}
+.card .tag{background:var(--ink2);letter-spacing:.14em}
+.card.t-testimony .tag{background:#4f6b3c}
+.card.t-deduction{border-color:var(--wine);border-left-width:4px;background:linear-gradient(158deg,#fbf3dd,#ecdcb6)}
+.card.t-deduction .tag{background:var(--wine)}
+.card.sel{border-color:var(--wine);box-shadow:0 0 0 2px var(--wine),0 0 18px rgba(155,48,64,.4),3px 5px 12px rgba(0,0,0,.35)}
+
+/* 對話框 */
+.modal{border:1px solid var(--gold-dk)}
+.modal h3{letter-spacing:.16em}
+.speech{background:rgba(255,252,240,.8);border-left:3px solid var(--gold-dk)}
+.speech.new{border-left-color:var(--wine)}
+.ev-title{border-bottom-color:var(--gold-dk);letter-spacing:.16em}
+.ev-chip{background:linear-gradient(180deg,#f0e5c9,#dccba2);border-color:rgba(138,109,36,.6)}
+.mask{background:rgba(6,4,10,.86)}
+
+/* 推論：金線牽引 */
+.fx-card{background:linear-gradient(158deg,#f6eed8,#e4d4ae);border-color:rgba(138,109,36,.6)}
+.fx-string{background:linear-gradient(90deg,var(--gold-dk),var(--gold-lt),var(--gold-dk));box-shadow:0 0 14px rgba(200,162,74,.85)}
+#combineFx{background:radial-gradient(ellipse at 50% 45%,rgba(40,26,10,.9),rgba(6,4,10,.95))}
+
+/* 結局 */
+.end-card{border:1px solid var(--gold-dk)}
+.end-card .rank{
+  font-size:78px;
+  background:linear-gradient(180deg,#6b4f16,#a8862f 40%,#f0d78f 60%,#8a6d24);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.end-card .rank.no{background:linear-gradient(180deg,#4a1119,#8c2230 45%,#b8404e 62%,#5e1620);-webkit-background-clip:text;background-clip:text}
+.end-card .verdict{letter-spacing:.3em}
+.end-card .body{border-color:var(--gold-dk)}
+.review{border-top:1px solid var(--gold-dk);border-image:none}
+.review h4{letter-spacing:.2em}
+.review h4::before{content:"❧ ";color:var(--wine)}
+
+/* toast */
+#toast{background:linear-gradient(180deg,#241a2e,#120c1a);border:1px solid var(--gold-dk);color:var(--gold-lt);letter-spacing:.08em}
+
+/* 熱區改金色 */
+.hot .ring{stroke:var(--gold-lt);fill:rgba(200,162,74,.14)}
+.hot:hover .ring{fill:rgba(240,215,143,.3)}
+.hot.done .ring{stroke:#6f8a55;fill:rgba(111,138,85,.16)}
+.hot .tip{fill:#f4e6c2;stroke:#0a0810}
+.person .plabel{fill:#f4e6c2;stroke:#0a0810}
+
+@media (prefers-reduced-motion:reduce){
+  .hot .ring.pulse{animation:none}
+  .fx-string.go,.fx-out.go{animation-duration:.01s}
+}
 </style>
 
 <!-- ================= 封面 ================= -->
 <section id="titleScreen" class="screen on grain">
   <div class="folder paper">
     <div class="tab"></div>
-    <div class="sub">CASE FILE No.0417 — 山區命案</div>
-    <h1>霧屏山莊<br>殺人事件</h1>
+    <div class="sub">CASE FILE No.0417 — RAVENSMOOR</div>
+    <h1>渡鴉莊園<br>殺人事件</h1>
     <div class="stamp">機密</div>
     <div class="line"></div>
     <div class="meta">
-      <b>地點</b>　霧屏山莊（海拔 1,240m）<br>
-      <b>時間</b>　颱風夜 22:15，聯外道路坍方<br>
-      <b>死者</b>　簡文彥，55 歲，山莊主人<br>
-      <b>現場</b>　二樓書房，門窗自內反鎖<br>
+      <b>地點</b>　渡鴉莊園（阿爾卑斯北麓）<br>
+      <b>時間</b>　一九二八年十二月十九日 22:15<br>
+      <b>天候</b>　暴風雪，橋樑沖毀，電話線斷<br>
+      <b>死者</b>　艾德蒙・霍爾特，56 歲，莊園主人<br>
+      <b>現場</b>　二樓書房，門窗自內扣上<br>
       <b>在場</b>　四名受困者<br>
-      <b>偵辦</b>　你（刑事警察，休假中）
+      <b>偵辦</b>　你（受死者來信邀請的偵探）
     </div>
     <div class="line"></div>
     <button class="btn red" id="startBtn" style="font-size:17px;padding:12px 34px">翻開卷宗</button>
@@ -314,8 +506,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 <!-- ================= 主畫面 ================= -->
 <section id="gameScreen" class="screen">
   <div class="topbar">
-    <span class="ttl">霧屏山莊殺人事件</span>
-    <span class="clock" id="clock">22:15 / 颱風警報中</span>
+    <span class="ttl">渡鴉莊園殺人事件</span>
+    <span class="clock" id="clock">22:15 — 暴風雪，聯外中斷</span>
     <span class="sp"></span>
     <div class="mtabs">
       <button id="mScene" class="on">現場</button>
@@ -400,6 +592,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
     <div class="rank" id="endRank"></div>
     <div class="verdict" id="endVerdict"></div>
     <div class="body" id="endBody"></div>
+    <div class="review" id="endReview"></div>
     <div class="end-foot">
       <button class="btn" id="endReplay">重新偵辦</button>
       <button class="btn" id="endTitle">回到封面</button>
@@ -412,165 +605,260 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 <script>
 /* ========= 案件資料 ========= */
 const INTRO = [
-"颱風「白鹿」在入夜後撞上中央山脈。\n\n晚上八點，通往霧屏山莊的唯一一條產業道路在第七公里處坍方。電話不通，訊號全無。山莊裡連你在內，一共六個人。\n\n你是刑警，只是這趟本來是來度假的。",
-"晚餐後，山莊主人<span class='em'>簡文彥</span>上二樓書房處理事情。\n\n21:40，全莊跳電十五分鐘。\n22:10，管家說書房從裡面鎖上了，敲門沒人應。\n22:15，門被撞開。\n\n簡文彥仰躺在地毯上，後腦一片血。門窗都從<span class='em'>內側</span>鎖著。",
-"在場的四個人，一個是他女兒，一個是做了二十年的管家，另外兩個是被困住的客人。\n\n下山最快也要等到天亮。\n\n在那之前，這棟房子裡有一個人正在等你算了。",
-"<span class='em'>怎麼玩</span>\n\n· 點場景裡<span class='em'>閃動的紅圈</span>可以搜證，點<span class='em'>人</span>可以問話。\n· 問話時把手上的證物<span class='em'>拿給對方看</span>，才問得出東西。\n· 筆記本裡選<span class='em'>兩張卡</span>互相對撞，撞得出來就是新的推論。\n· 準備好了按「我知道兇手是誰了」——<span class='em'>只能指認一次</span>。"
+"一九二八年，十二月十九日。\n\n三天前，你收到一封信。寄信人是<span class='em'>艾德蒙・霍爾特</span>——阿爾卑斯山北麓渡鴉莊園的主人，你素未謀面。\n\n信只有三行：\n\n「我打算把一件壓了二十八年的事說出來。\n說出來之前，我希望屋子裡有一個懂得看的人。\n請務必在聖誕前趕到。」",
+"你在入夜前趕到了。\n\n當晚，暴風雪封住山口，雪崩沖垮了山下唯一那座橋，電話線在九點以前就斷了。\n\n莊園裡連你在內，一共六個人。",
+"晚餐後，艾德蒙上二樓書房。\n\n21:40，發電機停擺，整棟屋子暗了十五分鐘。\n22:10，管家說書房從裡面鎖上了，敲門沒有人應。\n22:15，門被撞開。\n\n艾德蒙仰躺在地毯上，後腦一片血。門窗都從<span class='em'>內側</span>扣著。\n\n他寫信找你來，是為了讓你看見某件事。\n他沒能活到說出口。",
+"<span class='em'>怎麼玩</span>\n\n· 點場景裡<span class='em'>閃動的金圈</span>搜證，點<span class='em'>人</span>問話。\n· 問話時把手上的證物<span class='em'>拿給對方看</span>，才問得出東西。\n· 筆記本裡選<span class='em'>兩張卡</span>互相對撞，撞得出來就是新的推論。\n· 準備好了按「我知道兇手是誰了」——<span class='em'>只能指認一次</span>。"
 ];
 
 const CASE = {
 clues:{
  c1:{n:"死者與死亡時間",t:"物證",p:"study",
-   d:"簡文彥仰躺在地毯上，後腦有一處撞擊傷，書桌桌角沾著血。屍斑尚未固定、下顎已經僵硬——死亡時間推估在 21:20 到 21:40 之間。\n可是大家是 22:10 才聽見書房裡有動靜的。"},
- c2:{n:"銅製獎盃",t:"物證",p:"study",
-   d:"倒在屍體旁邊。底座沾了血，握把卻擦得發亮，一枚指紋也沒留下。\n擦拭得很仔細，但很急。"},
+   d:"艾德蒙・霍爾特仰躺在地毯上，後腦有一處撞擊傷，書桌的銅製桌角沾著血。\n屍斑尚未固定、下顎已經僵硬——死亡時間在二十一時二十分到四十分之間。\n可是所有人都說，二十二時十分才聽見書房裡有動靜。"},
+ c2:{n:"銅製燭台",t:"物證",p:"study",
+   d:"倒在屍體旁的地毯上，底座沾了血。\n可是握柄被擦得發亮，一枚指紋也沒留下。擦得很仔細，但很急。"},
  c3:{n:"插在門內側的鑰匙",t:"物證",p:"study",
-   d:"門是撞開的，鑰匙好端端插在內側鎖孔上。\n齒紋光亮、幾乎沒有磨損，鑰匙圈上什麼都沒掛。"},
- c4:{n:"外套口袋裡的鑰匙",t:"物證",p:"study",
-   d:"死者掛在衣帽架上的外套，內袋裡有一把書房鑰匙。\n吊牌是磨舊的皮革，寫著「書房」兩個字，齒紋已經磨鈍。"},
+   d:"門是撞開的，鑰匙卻好端端插在內側的鎖孔上。\n齒紋光亮、幾乎沒有磨損，鑰匙圈上什麼都沒有掛。"},
+ c4:{n:"外套內袋裡的鑰匙",t:"物證",p:"study",
+   d:"死者掛在衣帽架上的大衣，內袋裡有一把書房鑰匙。\n吊牌是磨得發白的皮革，燙金的「書房」兩字幾乎看不出來，齒紋早就磨鈍了。"},
  c5:{n:"寫到一半的信",t:"物證",p:"study",
-   d:"壓在桌燈下，墨跡還沒乾透，沒有署名。\n「……二十年了，我不能再替他扛下去。明天一早我就去警局，把那天晚上真正開車的人說出來。」"},
- c6:{n:"廚房的鑰匙櫃",t:"物證",p:"kitchen",
-   d:"七個掛鉤，每個都貼著房間名。「書房」那個鉤子是空的。\n鑰匙櫃在廚房後場的門邊，住客不會經過這裡。"},
- c7:{n:"被塗改的採購單據",t:"物證",p:"kitchen",
-   d:"半年份的食材採購，好幾筆金額被塗改過，粗估短少十幾萬。\n角落有簡文彥的紅筆註記：「本週談」。"},
- c8:{n:"總電箱與停電紀錄",t:"物證",p:"lounge",
-   d:"箱門內側掛著手寫的電力紀錄卡：「21:40 跳電／21:55 復電」。\n那十五分鐘裡，整棟樓伸手不見五指。"},
- c9:{n:"泛黃的舊剪報",t:"物證",p:"hall",
-   d:"從一只行李箱的夾層掉出來。1998 年，山下省道肇事逃逸，一名女子當場死亡。\n肇事車輛登記在「霧屏山莊」名下，簡文彥認罪，緩刑。\n這張剪報被折過又攤開，折線都毛了。"},
- c10:{n:"吳建霖的不在場說法",t:"證詞",
-   d:"「二十一點四十跳電以後，我一直在廚房收拾。柯小姐那時候還進來要熱水，她看得到我。」\n他把時間講得很清楚，清楚到像是背過。"},
- c11:{n:"柯若嵐看到的人影",t:"證詞",
-   d:"「停電我摸黑去廚房要熱水，裡面有個人影，我還以為是老闆。」\n「幾點？大概跳電之後五分鐘吧。」"},
- c12:{n:"簡佩瑜承認的爭執",t:"證詞",
-   d:"「九點十五我送茶上去，我們吵了一架。他說山莊他要處理掉。」\n「我以為他是要賣——原來他是要去自首。」"},
- c13:{n:"鄭士豪的收購案",t:"證詞",
-   d:"「我這趟就是來簽收購約的，訂金都付了。」\n「可是他昨天突然說不賣了，說他有件事得先了結。」"},
- c14:{n:"柯若嵐的真實身分",t:"證詞",
-   d:"「死的是我姐姐。」\n「那台車是山莊的沒錯，但坐在駕駛座的不是簡文彥——那天晚上他人在台北。我查了二十年。」"},
- c15:{n:"吳建霖的否認",t:"證詞",
-   d:"「……那是老闆的事。我一個做廚房的，怎麼會知道。」\n「你問這個做什麼？」他的手一直沒離開流理台邊緣。"}
+   d:"壓在桌燈下，墨跡還沒乾，沒有署名。\n「……二十八年了。再過兩年，法律就再也追不到他。\n我原以為時間會替我把這件事帶走，可是它沒有。明天一早我就下山去警局。」"},
+ c6:{n:"備膳間的鑰匙櫃",t:"物證",p:"kitchen",
+   d:"玻璃門的黃銅鑰匙櫃，七個掛鉤，每個都刻著房間名。「書房」那個鉤子是空的。\n這間備膳間在僕役側廊的盡頭，客人不會走到這裡。"},
+ c7:{n:"被塗改的帳冊",t:"物證",p:"kitchen",
+   d:"莊園近半年的支出帳冊，好幾筆金額被刮改過，粗估短少兩千馬克。\n某一頁的邊角有艾德蒙的紅筆字跡：「本週與 G 談」。"},
+ c8:{n:"發電機房的紀錄板",t:"物證",p:"hall",
+   d:"掛在配電盤旁的白粉筆紀錄板：「21:40 停機／21:55 復機」。\n那十五分鐘裡，整棟屋子只剩壁爐的火光。"},
+ c9:{n:"泛黃的剪報",t:"物證",p:"corridor",
+   d:"從一只行李箱的夾層滑出來。一九〇〇年冬，山道上發現一名年輕女子的遺體。\n她不是當場死的——她是被撞倒之後，被拖到雪溝裡，凍死在那裡。\n肇事車輛屬於渡鴉莊園。艾德蒙・霍爾特認罪，服刑三年。\n這張剪報被折過又攤開，折線都磨毛了。"},
+ c10:{n:"班奈特的不在場說法",t:"證詞",
+   d:"「二十一時四十分發電機停了以後，我一直在備膳間。」\n「科斯特小姐那時候還進來要熱水，她看得見我。」\n他把時間說得很清楚，清楚得像背過。"},
+ c11:{n:"科斯特看見的人影",t:"證詞",
+   d:"「停電的時候我摸黑去備膳間要熱水，裡面有個人影，我還以為是老爺。」\n「幾點？大概停機之後五分鐘吧。」"},
+ c12:{n:"薇拉承認的爭執",t:"證詞",
+   d:"「二十一時十五分我端了熱可可上去，我們吵了一架。」\n「他說這棟房子他要處理掉。我以為他要賣——原來他是要去自首。」"},
+ c13:{n:"瑞德的收購案",t:"證詞",
+   d:"「我這趟就是來簽莊園轉讓契約的，訂金都付了。」\n「可是他前天突然說不賣了，說他有件事得先了結。」"},
+ c14:{n:"科斯特的真實身分",t:"證詞",
+   d:"「死的是我姐姐。」\n「那輛車是莊園的沒錯，但坐在駕駛座上的不是艾德蒙——那天晚上他人在維也納。」\n「我查了二十八年。再兩年，這件事就永遠不用有人負責了。」"},
+ c15:{n:"班奈特的否認",t:"證詞",
+   d:"「……那是老爺的事。我一個管事的，怎麼會知道。」\n「您問這個做什麼？」\n他的手一直沒有離開流理台的邊緣。"}
 },
 deds:{
  d1:{n:"密室是事後偽造的",need:["c3","c4"],
-   d:"死者的正本鑰匙好端端在外套內袋裡，插在門內側的卻是一把幾乎沒用過的備用鑰匙。\n有人在門被撞開之後，趁亂把備用鑰匙插進了鎖孔。這個房間從來就沒有鎖上過。"},
+   d:"死者的正本鑰匙好端端在大衣內袋裡，插在門內側的卻是一把幾乎沒用過的備用鑰匙。\n有人在門被撞開之後，趁亂把備用鑰匙插進了鎖孔。這個房間從來就沒有鎖上過。"},
  d2:{n:"兇手是拿得到備用鑰匙的人",need:["d1","c6"],
-   d:"備用鑰匙只掛在廚房後場的鑰匙櫃上。\n能不驚動任何人取走它、又能在破門的混亂裡把它插回門上的，只能是這棟房子裡熟門熟路的自己人。"},
+   d:"備用鑰匙只掛在僕役側廊盡頭的鑰匙櫃上。\n能不驚動任何人取走它、又能在撞門的混亂裡把它插回門上的，只有這棟屋子裡熟門熟路的自己人。"},
  d3:{n:"真正的案發時間在停電之前",need:["c1","c8"],
-   d:"死亡時間是 21:20 到 21:40，早於 21:40 的跳電，更早於眾人 22:10 聽見的「動靜」。\n那個動靜是做給大家聽的。所有以停電為起點的說法，都晚了半小時。"},
- d4:{n:"吳建霖的不在場證明是空的",need:["d3","c10"],
-   d:"他的說法從 21:40 跳電之後才開始算，而人在那之前就已經死了。\n他小心翼翼證明的，是命案結束以後的時間。"},
- d5:{n:"死者明天要說出真正的駕駛",need:["c5","c14"],
-   d:"簡文彥替人頂了二十年的罪，而他決定明天一早就去自首。\n那個真正握著方向盤的人，只剩不到一個晚上。"},
+   d:"死亡時間是二十一時二十到四十分，早於二十一時四十分的停機，更早於眾人二十二時十分聽見的「動靜」。\n那個動靜是做給大家聽的。所有以停電為起點的說法，都晚了半個鐘頭。"},
+ d4:{n:"班奈特的不在場證明是空的",need:["d3","c10"],
+   d:"他的說法從二十一時四十分停機之後才開始算，而人在那之前就已經死了。\n他小心翼翼證明的，是命案結束以後的時間。"},
+ d5:{n:"時效只剩兩年，而死者要開口",need:["c5","c14"],
+   d:"一九〇〇年那樁不是車禍，是殺人——撞倒之後把還活著的人拖進雪溝。殺人罪的追訴期是三十年，一九三〇年到期。\n艾德蒙替人頂了二十八年，坐了三年牢。他本來只要再沉默兩年，那個人就永遠安全了。\n他選在這個時候開口。"},
  d6:{n:"動機成立",need:["d5","d2"],
-   d:"能拿到備用鑰匙的自己人，就是二十年前那晚開車的人。\n簡文彥一開口，他這二十年就全完了。這不是為了錢，是為了不被說出來。"}
+   d:"拿得到備用鑰匙的自己人，就是一九〇〇年那晚坐在駕駛座上的人。\n他等了二十八年，只差兩年就到岸。而唯一知情的人決定在最後關頭把他交出去。\n他不是為了那兩千馬克殺人。他是為了那兩年。"}
 },
 suspects:{
- s1:{n:"簡佩瑜",r:"28 歲｜死者的女兒",
-   o:"「你要問就問吧。反正你們警察也是這樣，先問最親的那個。」\n她的眼睛是紅的，但沒有哭。",
-   resp:{c5:{say:"「……這是他的字。」\n她看了很久。\n「九點十五我送茶上去，我們吵了一架。他說山莊他要處理掉。我以為他是要賣——原來他是要去自首。」",g:"c12"},
-         c7:{say:"「這個我知道。爸爸上個月開始對帳，一直很生氣。」\n「他說要找建霖叔談，但他沒說要報警。」"},
-         c9:{say:"她掃了一眼就別過頭。\n「那年我八歲。爸爸從看守所出來以後，就變成另一個人了。」"},
-         c3:{say:"「鑰匙？書房的鑰匙他一直放外套裡啊，他很寶貝那間書房。」"}}},
- s2:{n:"吳建霖",r:"45 歲｜山莊管家兼廚師，年資二十年",
-   o:"「警官，需要什麼你說。老闆的事……我到現在還沒回過神。」\n他一邊講話，一邊把已經很乾淨的流理台又擦了一次。",
-   resp:{c1:{say:"「幾點死的？這……這我怎麼會知道。」\n他停了一下。\n「二十一點四十跳電以後，我一直在廚房收拾。柯小姐那時候還進來要熱水，她看得到我。」",g:"c10"},
-         c9:{say:"「……那是老闆的事。我一個做廚房的，怎麼會知道。」\n「你問這個做什麼？」\n他的手一直沒有離開流理台邊緣。",g:"c15"},
-         c7:{say:"「這個……我承認我有動一點手腳。老闆這禮拜要跟我談。」\n「可是警官，為了這種錢殺人？我在這裡二十年了。」"},
-         c6:{say:"「鑰匙櫃？那都是我在管的。」\n他頓了一下。\n「書房那把……不知道是不是老闆自己拿去了。」"},
-         c3:{say:"「不就是老闆的鑰匙嗎？門是我們一起撞開的，你也在場啊。」"}}},
- s3:{n:"柯若嵐",r:"34 歲｜住客，自稱旅遊作家",
-   o:"「我只是來寫一篇山區民宿的稿子，遇到這種事。」\n她說話很穩，穩得不像被困在命案現場的人。",
-   resp:{c8:{say:"「停電那時候我摸黑去廚房要熱水，裡面有個人影，我還以為是老闆。」\n「幾點？大概跳電之後五分鐘吧。」",g:"c11"},
-         c9:{say:"她沉默了大約十秒。\n「死的是我姐姐。」\n「那台車是山莊的沒錯，但坐在駕駛座的不是簡文彥——那天晚上他人在台北。我查了二十年。」",g:"c14"},
-         c5:{say:"「他要自首？」\n她的聲音第一次抖了。\n「他要是早二十年寫這封信……」"},
-         c7:{say:"「別人家的帳我沒興趣。」"}}},
- s4:{n:"鄭士豪",r:"41 歲｜住客，不動產仲介",
-   o:"「我明天一早就要下山的，結果道路斷了、人也死了。」\n「警官，我這種立場最尷尬，你懂吧。」",
-   resp:{c7:{say:"「這種爛帳我看多了。」\n「我這趟就是來簽收購約的，訂金都付了。可是他昨天突然說不賣了，說他有件事得先了結。」",g:"c13"},
-         c5:{say:"「他說的『先了結』就是這個？」\n他笑了一聲。\n「那我損失可大了。但這不代表我會殺他，人死了案子只會更難談。」"},
-         c8:{say:"「跳電那時候我在交誼廳，喝到睡著。醒過來大概十點，燈已經亮了。」\n「沒人幫我作證，我知道。」"}}}
+ s1:{n:"薇拉・霍爾特",r:"29 歲｜死者的女兒",fig:"dress",
+   o:"「您要問就問吧。反正你們這種人都一樣，先問最親近的那個。」\n她的眼睛是紅的，但沒有哭。",
+   resp:{c5:{say:"「……這是父親的字。」\n她看了很久，指尖在紙緣上停住。\n「二十一時十五分我端熱可可上去，我們吵了一架。他說這棟房子他要處理掉。我以為他要賣——原來他是要去自首。」",g:"c12"},
+         c7:{say:"「這個我知道。父親上個月開始對帳，脾氣壞得嚇人。」\n「他說要找班奈特談。但他沒說要報警。」"},
+         c9:{say:"她只掃了一眼就別過頭去。\n「那年我剛滿一歲。父親從監獄回來以後，就變成另外一個人了。」\n「他從來不肯講那件事。一次都沒有。」"},
+         c3:{say:"「鑰匙？書房那把他一直放在大衣裡。那間屋子他寶貝得很。」"}}},
+ s2:{n:"葛雷格・班奈特",r:"47 歲｜莊園管家，服務二十八年",fig:"butler",
+   o:"「先生，需要什麼您吩咐。老爺的事……我到現在還沒回過神。」\n他一邊說話，一邊把已經很乾淨的流理台又擦了一次。",
+   resp:{c1:{say:"「幾點死的？這……這我怎麼會知道。」\n他停了一下。\n「二十一時四十分發電機停了以後，我一直在備膳間。科斯特小姐那時候還進來要熱水，她看得見我。」",g:"c10"},
+         c9:{say:"「……那是老爺的事。我一個管事的，怎麼會知道。」\n「您問這個做什麼？」\n他的手一直沒有離開流理台的邊緣。",g:"c15"},
+         c7:{say:"「這個……我承認我動過手腳。老爺這禮拜要找我談。」\n「可是先生，為了這種錢殺人？我在這棟房子裡待了二十八年。」"},
+         c6:{say:"「鑰匙櫃是我在管的。」\n他頓了一下。\n「書房那把……不曉得是不是老爺自己取走了。」"},
+         c3:{say:"「那不就是老爺的鑰匙嗎？門是我們一起撞開的，您也在場啊。」"}}},
+ s3:{n:"伊蓮娜・科斯特",r:"35 歲｜訪客，自稱旅行作家",fig:"coat",
+   o:"「我只是來寫一篇山區莊園的稿子，就遇上這種事。」\n她說話很穩，穩得不像一個被困在命案現場的人。",
+   resp:{c8:{say:"「停電那時候我摸黑去備膳間要熱水，裡面有個人影，我還以為是老爺。」\n「幾點？大概停機之後五分鐘吧。」",g:"c11"},
+         c9:{say:"她沉默了大約十秒鐘。\n「死的是我姐姐。」\n「那輛車是莊園的沒錯，但坐在駕駛座上的不是艾德蒙——那天晚上他人在維也納。」\n「我查了二十八年。再兩年，這件事就永遠不用有人負責了。」",g:"c14"},
+         c5:{say:"「他要自首？」\n她的聲音第一次抖了。\n「他要是早二十八年寫這封信……我姐姐也不會躺在雪溝裡凍到天亮。」"},
+         c7:{say:"「別人家的帳，我沒有興趣。」"}}},
+ s4:{n:"朱利安・瑞德",r:"43 歲｜訪客，地產律師",fig:"suit",
+   o:"「我明天一早就要下山的，結果橋斷了、人也死了。」\n「先生，我這種立場最尷尬，您明白吧。」",
+   resp:{c7:{say:"「這種爛帳我看得多了。」\n「我這趟就是來簽莊園轉讓契約的，訂金都付了。可是他前天突然說不賣了，說他有件事得先了結。」",g:"c13"},
+         c5:{say:"「他說的『先了結』就是這個？」\n他笑了一聲。\n「那我的損失可大了。但這不代表我會殺他——人死了，契約只會更難談。」"},
+         c8:{say:"「停機那時候我在大廳，喝到睡著。醒來大概十點，燈已經亮了。」\n「沒有人能替我作證，我知道。」"}}}
 },
 scenes:{
  study:{n:"二樓書房",
-  desc:"命案現場。撞開的門還歪在鉸鏈上，地毯被踩得亂七八糟。桌燈是唯一還亮著的東西。",
-  art:'<rect x="30" y="45" width="740" height="290" fill="#241d15"/><path d="M30,335 L770,335 L770,455 L30,455 Z" fill="#1c1710"/><path d="M30,335 H770" stroke="#6b5a3d" stroke-width="2"/>'+
-   '<g stroke="#8a7550" stroke-width="2.4" fill="none" stroke-linecap="round">'+
-   '<rect x="55" y="105" width="115" height="215"/><path d="M55,160 H170 M55,215 H170 M55,270 H170"/>'+
-   '<rect x="225" y="90" width="150" height="115"/><path d="M300,90 V205 M225,147 H375"/>'+
-   '<path d="M240,105 l-8,22 M262,100 l-8,26 M330,108 l-9,24 M352,102 l-8,25" stroke="#5f7f96" stroke-width="1.6"/>'+
-   '<rect x="300" y="248" width="235" height="16"/><path d="M318,264 V330 M517,264 V330 M300,256 H535"/>'+
-   '<rect x="640" y="85" width="115" height="250"/><path d="M652,85 V335"/><circle cx="672" cy="215" r="7"/>'+
-   '<path d="M560,300 V128 M540,132 h40" /><path d="M545,140 q-14,26 -6,58 q18,10 36,0 q8,-32 -6,-58 z" fill="#3b3123"/>'+
-   '<path d="M664,238 v14 M664,252 h9 M664,246 h7" stroke="#c9a34e" stroke-width="3"/>'+
-   '</g>'+
-   '<g stroke="#e6dcc4" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8">'+
-   '<path d="M118,412 q-16,-22 4,-34 q22,-12 34,4 q10,16 30,10 l70,-16 q22,-4 26,10 q4,16 -14,20 l-72,20 q-30,10 -50,4 q-20,-6 -28,-18 z"/>'+
-   '<path d="M156,382 l18,-26 M186,392 l24,-30 M210,420 l16,26 M250,414 l24,22"/></g>'+
-   '<g stroke="#c9a34e" stroke-width="2.4" fill="none"><path d="M312,404 q-14,-2 -14,-16 h28 q0,14 -14,16 z M312,404 v10 M300,414 h24"/><path d="M298,392 q-10,0 -10,-8 M326,392 q10,0 10,-8"/></g>'+
-   '<path d="M382,236 l58,-6 l4,26 l-58,7 z" fill="#e8dcbe" stroke="#8a7550" stroke-width="1.4"/><path d="M390,244 h40 M390,252 h34" stroke="#9a8258" stroke-width="1.2"/>'+
-   '<ellipse cx="430" cy="250" rx="130" ry="60" fill="#e8c46a" opacity=".07"/>',
-  hots:[{id:"c1",x:196,y:404,l:"屍體"},{id:"c2",x:320,y:432,l:"獎盃"},{id:"c3",x:668,y:243,l:"門上的鑰匙"},{id:"c4",x:560,y:172,l:"外套"},{id:"c5",x:412,y:243,l:"桌上的信"}],
+  desc:"命案現場。撞開的門還歪在鉸鏈上，波斯地毯被踩得凌亂。壁爐燒到剩下暗紅的餘燼，桌燈是唯一還亮著的東西。",
+  art:'<rect width="800" height="470" fill="url(#wall)"/><rect width="800" height="300" fill="url(#damask)"/>'+
+   '<rect y="352" width="800" height="118" fill="url(#floor)"/>'+
+   '<rect y="286" width="800" height="66" fill="url(#wain)"/>'+
+   '<g fill="none" stroke="#6a4229" stroke-width="1.2" opacity=".85"><path d="M0 292 H800 M0 346 H800"/><path d="M40 300 h84 v38 h-84Z M164 300 h84 v38 h-84Z M288 300 h84 v38 h-84Z M412 300 h84 v38 h-84Z M536 300 h84 v38 h-84Z M660 300 h84 v38 h-84Z"/></g>'+
+   '<path d="M0 352 H800" stroke="url(#gold)" stroke-width="2.5"/>'+
+   '<ellipse cx="300" cy="416" rx="250" ry="48" fill="#4a1720" opacity=".8"/>'+
+   '<ellipse cx="300" cy="416" rx="218" ry="38" fill="none" stroke="#c8a24a" stroke-width="1.3" opacity=".5"/>'+
+   '<ellipse cx="300" cy="416" rx="150" ry="24" fill="none" stroke="#c8a24a" stroke-width="1" opacity=".3"/>'+
+   /* 壁爐 */
+   '<rect x="34" y="170" width="160" height="182" fill="#241511" stroke="url(#gold)" stroke-width="2.5"/>'+
+   '<rect x="22" y="156" width="184" height="16" fill="url(#gold)"/>'+
+   '<path d="M62 352 V250 A52 52 0 0 1 166 250 V352Z" fill="#0b0706"/>'+
+   '<circle cx="114" cy="312" r="58" fill="url(#fire)"/>'+
+   '<path d="M98 336 q10-28 16-8 q9-22 17 4 q5 20-17 22 q-22-2-16-18Z" fill="#e0863a" opacity=".85"/>'+
+   '<path d="M42 196 h144" stroke="#c8a24a" stroke-width="1" opacity=".5"/>'+
+   /* 尖拱彩繪窗 */
+   '<path d="M232 258 V140 A62 62 0 0 1 356 140 V258Z" fill="url(#glass)" stroke="url(#gold)" stroke-width="4"/>'+
+   '<path d="M294 258 V86 M232 176 H356" stroke="#8a6d24" stroke-width="2.4"/>'+
+   '<path d="M262 258 V150 M326 258 V150" stroke="#8a6d24" stroke-width="1.4" opacity=".75"/>'+
+   '<g fill="#d6e6f4" opacity=".75"><circle cx="252" cy="150" r="2"/><circle cx="276" cy="196" r="1.6"/><circle cx="312" cy="132" r="2.2"/><circle cx="338" cy="204" r="1.8"/><circle cx="268" cy="236" r="1.5"/><circle cx="330" cy="166" r="1.4"/></g>'+
+   /* 吊燈 */
+   '<g><path d="M470 0 V52" stroke="#8a6d24" stroke-width="2.2"/>'+
+   '<circle cx="470" cy="74" r="76" fill="url(#candle)" filter="url(#soft)"/>'+
+   '<ellipse cx="470" cy="66" rx="52" ry="10" fill="none" stroke="url(#gold)" stroke-width="3"/>'+
+   '<path d="M426 66 q44 30 88 0" fill="none" stroke="url(#gold)" stroke-width="2"/>'+
+   '<g fill="#f0e2bc"><rect x="429" y="46" width="5" height="18"/><rect x="450" y="42" width="5" height="22"/><rect x="468" y="40" width="5" height="24"/><rect x="486" y="42" width="5" height="22"/><rect x="506" y="46" width="5" height="18"/></g>'+
+   '<g fill="#ffcf72"><ellipse cx="431.5" cy="42" rx="3" ry="6"/><ellipse cx="452.5" cy="38" rx="3" ry="6"/><ellipse cx="470.5" cy="36" rx="3" ry="6"/><ellipse cx="488.5" cy="38" rx="3" ry="6"/><ellipse cx="508.5" cy="42" rx="3" ry="6"/></g></g>'+
+   /* 書桌 */
+   '<rect x="378" y="248" width="212" height="16" fill="#3b2118" stroke="url(#gold)" stroke-width="1.6"/>'+
+   '<path d="M396 264 V330 M572 264 V330" stroke="#3b2118" stroke-width="9"/>'+
+   '<path d="M386 268 h196" stroke="#6a4229" stroke-width="4"/>'+
+   '<ellipse cx="470" cy="252" rx="120" ry="46" fill="#ffd98a" opacity=".1"/>'+
+   /* 桌燈 */
+   '<g><path d="M540 248 V214" stroke="#8a6d24" stroke-width="3"/><path d="M522 214 h36 l-7 -18 h-22Z" fill="#2f6b4f" stroke="url(#gold)" stroke-width="1.4"/><circle cx="540" cy="232" r="34" fill="url(#candle)" filter="url(#soft2)"/></g>'+
+   /* 信 */
+   '<g transform="rotate(-4 470 244)"><rect x="440" y="230" width="62" height="30" fill="#efe4c8" stroke="#8a6d24" stroke-width="1.2"/><path d="M447 240 h44 M447 248 h36" stroke="#9a8258" stroke-width="1.1"/></g>'+
+   /* 門 */
+   '<rect x="644" y="84" width="122" height="268" fill="#2e1a14" stroke="url(#gold)" stroke-width="3"/>'+
+   '<g fill="none" stroke="#c8a24a" stroke-width="1.4" opacity=".75"><rect x="658" y="100" width="94" height="94"/><rect x="658" y="212" width="94" height="124"/></g>'+
+   '<circle cx="668" cy="222" r="7" fill="url(#gold)"/>'+
+   '<path d="M662 238 v14 M662 252 h9 M662 246 h7" stroke="#f0d78f" stroke-width="3"/>'+
+   /* 衣帽架與大衣 */
+   '<path d="M606 336 V138 M588 142 h36" stroke="#8a6d24" stroke-width="2.4" fill="none"/>'+
+   '<path d="M590 150 q-16 30-7 66 q20 12 40 0 q9-36-7-66Z" fill="#2a2438" stroke="#5a4a6a" stroke-width="1.4"/>'+
+   /* 屍體 */
+   /* 屍體：躺臥剪影＋血泊 */
+   '<ellipse cx="150" cy="424" rx="40" ry="13" fill="#4a0d16" opacity=".8"/>'+
+   '<ellipse cx="150" cy="424" rx="22" ry="7" fill="#75121e" opacity=".7"/>'+
+   '<g fill="#140d1a" stroke="#c8a24a" stroke-width="1.5" stroke-linejoin="round" opacity=".96">'+
+   '<path d="M266 402 l62-13 q9-2 10 5 q1 8-8 10 l-60 13Z"/>'+
+   '<path d="M266 420 l60 12 q9 2 7 10 q-2 7-11 5 l-58-16Z"/>'+
+   '<ellipse cx="212" cy="412" rx="60" ry="21"/>'+
+   '<path d="M196 393 l30-27 q7-6 11 1 q4 7-3 11 l-28 23Z"/>'+
+   '<circle cx="152" cy="405" r="16"/></g>'+
+   '<path d="M168 400 q22-7 44-2" stroke="#c8a24a" stroke-width="1" fill="none" opacity=".45"/>'+
+   /* 燭台 */
+   '<g><path d="M344 428 v-26 M334 402 h20 M338 402 q6-10 6-22 M344 380 v-12" stroke="url(#gold)" stroke-width="3" fill="none"/><ellipse cx="344" cy="430" rx="17" ry="5" fill="url(#gold)"/><circle cx="344" cy="414" r="20" fill="#8c2230" opacity=".22"/></g>',
+  hots:[{id:"c1",x:206,y:410,l:"屍體"},{id:"c2",x:344,y:432,l:"銅燭台"},{id:"c3",x:662,y:246,l:"門上的鑰匙"},{id:"c4",x:606,y:186,l:"大衣"},{id:"c5",x:470,y:238,l:"桌上的信"}],
   people:[]},
- kitchen:{n:"廚房後場",
-  desc:"油煙味還沒散。所有東西都擦得發亮——亮到有點刻意。後門通往柴房，門閂從裡面拴著。",
-  art:'<rect x="30" y="45" width="740" height="290" fill="#201c15"/><path d="M30,335 H770 V455 H30 Z" fill="#191510"/><path d="M30,335 H770" stroke="#6b5a3d" stroke-width="2"/>'+
-   '<g stroke="#8a7550" stroke-width="2.4" fill="none" stroke-linecap="round">'+
-   '<rect x="50" y="235" width="270" height="18"/><path d="M50,253 V330 H320 V253 M140,253 V330 M230,253 V330"/>'+
-   '<rect x="55" y="95" width="120" height="80"/><rect x="185" y="95" width="120" height="80"/>'+
-   '<ellipse cx="120" cy="235" rx="34" ry="9"/><path d="M100,235 q20,-24 40,0" />'+
-   '<rect x="345" y="285" width="215" height="16"/><path d="M362,301 V335 M543,301 V335"/>'+
-   '<rect x="615" y="140" width="135" height="115"/><path d="M615,168 H750" />'+
-   '<path d="M636,196 v-14 M666,196 v-14 M696,196 v-14 M726,196 v-14 M636,232 v-14 M696,232 v-14 M726,232 v-14" stroke="#c9a34e" stroke-width="2.6"/>'+
-   '<path d="M666,224 v-6" stroke="#7a6642" stroke-width="2.6" stroke-dasharray="3 3"/>'+
-   '<rect x="420" y="90" width="110" height="120"/><path d="M475,90 V210"/>'+
-   '</g>'+
-   '<path d="M390,272 l64,-4 l3,20 l-64,5 z" fill="#e2d5b4" stroke="#8a7550" stroke-width="1.3"/><path d="M398,280 h44 M398,288 h36" stroke="#a08a5e" stroke-width="1.2"/>'+
-   '<ellipse cx="200" cy="240" rx="150" ry="70" fill="#e8c46a" opacity=".05"/>',
-  hots:[{id:"c6",x:683,y:200,l:"鑰匙櫃"},{id:"c7",x:420,y:277,l:"一疊單據"}],
-  people:[{id:"s2",x:250,y:352}]},
- lounge:{n:"一樓交誼廳",
-  desc:"壁爐燒到剩灰。落地窗被風打得整片在震，玻璃上全是水痕。牆邊那面總電箱門沒關好。",
-  art:'<rect x="30" y="45" width="740" height="290" fill="#221c14"/><path d="M30,335 H770 V455 H30 Z" fill="#1a1610"/><path d="M30,335 H770" stroke="#6b5a3d" stroke-width="2"/>'+
-   '<g stroke="#8a7550" stroke-width="2.4" fill="none" stroke-linecap="round">'+
-   '<rect x="55" y="170" width="150" height="165"/><path d="M80,335 V240 q50,-40 100,0 v95" />'+
-   '<path d="M95,300 q12,-26 30,-6 q16,-24 34,4" stroke="#b6613a" stroke-width="2"/>'+
-   '<rect x="285" y="268" width="205" height="45" rx="6"/><path d="M285,286 H490 M320,268 V313 M455,268 V313"/><path d="M300,313 v20 M475,313 v20"/>'+
-   '<rect x="330" y="240" width="115" height="22" rx="4"/>'+
-   '<rect x="245" y="88" width="270" height="130"/><path d="M380,88 V218 M245,153 H515"/>'+
-   '<path d="M262,100 q10,40 -4,66 M300,96 q12,44 -2,72 M420,100 q10,42 -4,68 M470,94 q12,46 -4,74" stroke="#5f7f96" stroke-width="1.6"/>'+
-   '<rect x="620" y="240" width="130" height="16"/><path d="M634,256 V335 M736,256 V335"/>'+
-   '<rect x="628" y="105" width="105" height="88"/><path d="M628,105 l-16,-8 v88 l16,8" /><path d="M660,132 v12 M680,132 v12 M700,132 v12 M660,164 v12 M680,164 v12 M700,164 v12" stroke="#c9a34e" stroke-width="2.4"/>'+
-   '</g><ellipse cx="130" cy="300" rx="110" ry="70" fill="#d4762e" opacity=".08"/>',
-  hots:[{id:"c8",x:680,y:150,l:"總電箱"}],
-  people:[{id:"s4",x:200,y:360},{id:"s3",x:585,y:352}]},
- hall:{n:"二樓走廊",
-  desc:"走廊盡頭的窗滲了水，地上一小灘。客房的門都關著。行李被匆忙丟在牆邊，還沒有人來得及收。",
-  art:'<rect x="30" y="45" width="740" height="290" fill="#1e1a13"/><path d="M30,335 H770 V455 H30 Z" fill="#17130e"/><path d="M30,335 H770" stroke="#6b5a3d" stroke-width="2"/>'+
-   '<g stroke="#8a7550" stroke-width="2.4" fill="none" stroke-linecap="round">'+
-   '<path d="M30,60 L250,120 V320 L30,392 Z"/><path d="M250,120 L470,152 V300 L250,320 Z" />'+
-   '<rect x="300" y="170" width="90" height="130"/><circle cx="378" cy="238" r="5"/>'+
-   '<rect x="120" y="150" width="100" height="160"/><circle cx="208" cy="232" r="5"/>'+
-   '<rect x="530" y="120" width="150" height="120"/><path d="M605,120 V240 M530,180 H680"/>'+
-   '<path d="M548,132 q10,38 -4,62 M580,128 q12,42 -2,68 M640,134 q10,40 -4,64" stroke="#5f7f96" stroke-width="1.6"/>'+
-   '<rect x="500" y="260" width="200" height="14"/><path d="M515,274 V335 M685,274 V335"/>'+
-   '<rect x="150" y="330" width="105" height="72" rx="5"/><path d="M150,360 H255 M195,330 v-14 q10,-10 20,0 v14"/>'+
-   '</g><path d="M600,338 q30,10 60,2" stroke="#5f7f96" stroke-width="3" fill="none" opacity=".5"/>'+
-   '<ellipse cx="400" cy="240" rx="180" ry="120" fill="#e8c46a" opacity=".04"/>',
-  hots:[{id:"c9",x:202,y:362,l:"行李箱"}],
-  people:[{id:"s1",x:420,y:352}]}
+ kitchen:{n:"備膳間",
+  desc:"僕役側廊盡頭。銅鍋掛成一排，全部擦得發亮——亮得有點刻意。後門的門閂從裡面拴著，外頭是及膝的積雪。",
+  art:'<rect width="800" height="470" fill="#1b1420"/>'+
+   '<rect y="346" width="800" height="124" fill="url(#floor)"/>'+
+   /* 磚牆 */
+   '<g stroke="#4e3a58" stroke-width="1.1" opacity=".95"><path d="M0 60 H800 M0 96 H800 M0 132 H800 M0 168 H800 M0 204 H800 M0 240 H800 M0 276 H800 M0 312 H800"/><path d="M40 60 v36 M120 60 v36 M200 60 v36 M280 60 v36 M360 60 v36 M440 60 v36 M520 60 v36 M600 60 v36 M680 60 v36 M760 60 v36 M0 96 v36 M80 96 v36 M160 96 v36 M240 96 v36 M320 96 v36 M400 96 v36 M480 96 v36 M560 96 v36 M640 96 v36 M720 96 v36"/></g>'+
+   '<path d="M0 346 H800" stroke="url(#gold)" stroke-width="2"/>'+
+   /* 拱門 */
+   '<path d="M556 346 V176 A66 66 0 0 1 688 176 V346" fill="#0d0912" stroke="url(#gold)" stroke-width="2.6"/>'+
+   '<path d="M572 346 V182 A50 50 0 0 1 672 182 V346" fill="none" stroke="#6b4f8a" stroke-width="1.2" opacity=".6"/>'+
+   /* 大爐灶 */
+   '<rect x="40" y="216" width="230" height="130" fill="#241a1e" stroke="url(#gold)" stroke-width="2.2"/>'+
+   '<rect x="34" y="204" width="242" height="14" fill="url(#gold)"/>'+
+   '<circle cx="96" cy="268" r="20" fill="#120c10" stroke="#6a4229" stroke-width="2"/>'+
+   '<circle cx="152" cy="268" r="20" fill="#120c10" stroke="#6a4229" stroke-width="2"/>'+
+   '<path d="M196 346 V292 A34 34 0 0 1 264 292 V346Z" fill="#0b0708"/><circle cx="230" cy="320" r="30" fill="url(#fire)"/>'+
+   /* 掛銅鍋 */
+   '<path d="M44 132 H272" stroke="#8a6d24" stroke-width="3"/>'+
+   '<g fill="none" stroke="url(#gold)" stroke-width="2.4"><path d="M70 132 v14 a20 14 0 0 0 40 0 v-14"/><path d="M132 132 v18 a24 16 0 0 0 48 0 v-18"/><path d="M204 132 v12 a17 12 0 0 0 34 0 v-12"/></g>'+
+   /* 工作檯 */
+   '<rect x="330" y="286" width="210" height="15" fill="#3b2118" stroke="url(#gold)" stroke-width="1.5"/>'+
+   '<path d="M346 301 V346 M524 301 V346" stroke="#3b2118" stroke-width="8"/>'+
+   /* 帳冊 */
+   '<g transform="rotate(-3 420 278)"><rect x="386" y="262" width="68" height="24" fill="#5e2a24" stroke="url(#gold)" stroke-width="1.4"/><rect x="390" y="266" width="60" height="16" fill="#e8dcc0"/><path d="M396 271 h44 M396 277 h36" stroke="#9a8258" stroke-width="1"/></g>'+
+   /* 鑰匙櫃 */
+   '<rect x="392" y="120" width="140" height="122" fill="#241a1e" stroke="url(#gold)" stroke-width="2.6"/>'+
+   '<rect x="402" y="130" width="120" height="102" fill="#3a4a5e" opacity=".45" stroke="#8a6d24" stroke-width="1.2"/>'+
+   '<path d="M402 166 H522 M402 202 H522" stroke="#8a6d24" stroke-width="1.2" opacity=".7"/>'+
+   '<g stroke="#f0d78f" stroke-width="2.6"><path d="M418 160 v-12 M446 160 v-12 M474 160 v-12 M502 160 v-12 M418 196 v-12 M474 196 v-12 M502 196 v-12"/></g>'+
+   '<path d="M446 196 v-8" stroke="#6a5a3a" stroke-width="2.6" stroke-dasharray="3 3"/>'+
+   '<circle cx="462" cy="176" r="62" fill="url(#candle)" filter="url(#soft)" opacity=".45"/>'+
+   /* 燭台 */
+   '<g><ellipse cx="300" cy="214" rx="15" ry="4.5" fill="url(#gold)"/><path d="M300 210 v-14" stroke="url(#gold)" stroke-width="3.4"/><ellipse cx="300" cy="196" rx="9" ry="3" fill="url(#gold)"/><rect x="297" y="180" width="6" height="16" fill="#f0e2bc"/><ellipse cx="300" cy="176" rx="3.2" ry="6.5" fill="#ffcf72"/><circle cx="300" cy="184" r="46" fill="url(#candle)" filter="url(#soft)"/></g>',
+  hots:[{id:"c6",x:462,y:186,l:"鑰匙櫃"},{id:"c7",x:420,y:272,l:"一本帳冊"}],
+  people:[{id:"s2",x:180,y:400}]},
+ hall:{n:"一樓大廳",
+  desc:"挑高的門廳，鑄鐵扶手的旋轉樓梯通往二樓。壁爐上方掛著霍爾特家的家徽。配電盤的鐵門沒有關好。",
+  art:'<rect width="800" height="470" fill="url(#wall)"/><rect width="800" height="330" fill="url(#damask)"/>'+
+   '<rect y="356" width="800" height="114" fill="url(#floor)"/>'+
+   /* 棋盤地板 */
+   '<g opacity=".22"><path d="M0 356 H800 V470 H0Z" fill="#0a0608"/><g fill="#d8cbb0" opacity=".5"><path d="M60 380 l60 0 l14 22 l-70 0Z"/><path d="M200 380 l60 0 l14 22 l-70 0Z"/><path d="M340 380 l60 0 l14 22 l-70 0Z"/><path d="M480 380 l60 0 l14 22 l-70 0Z"/><path d="M620 380 l60 0 l14 22 l-70 0Z"/><path d="M120 424 l72 0 l18 30 l-84 0Z"/><path d="M300 424 l72 0 l18 30 l-84 0Z"/><path d="M480 424 l72 0 l18 30 l-84 0Z"/></g></g>'+
+   '<path d="M0 356 H800" stroke="url(#gold)" stroke-width="2.2"/>'+
+   /* 旋轉樓梯 */
+   '<g><path d="M470 356 L470 300 L560 300 L560 264 L648 264 L648 226 L740 226 L740 356Z" fill="#2e1a14" stroke="url(#gold)" stroke-width="2"/>'+
+   '<g stroke="#c8a24a" stroke-width="1.6" fill="none" opacity=".85"><path d="M470 300 H560 M560 264 H648 M648 226 H740"/>'+
+   '<path d="M486 300 V244 M520 300 V232 M554 264 V208 M590 264 V200 M624 264 V194 M660 226 V170 M696 226 V164 M732 226 V160"/>'+
+   '<path d="M470 252 L560 236 L648 200 L740 166" stroke-width="3"/></g></g>'+
+   /* 壁爐 */
+   '<rect x="52" y="196" width="182" height="160" fill="#241511" stroke="url(#gold)" stroke-width="2.6"/>'+
+   '<rect x="38" y="180" width="210" height="18" fill="url(#gold)"/>'+
+   '<path d="M84 356 V264 A58 58 0 0 1 200 264 V356Z" fill="#0b0706"/>'+
+   '<circle cx="142" cy="318" r="64" fill="url(#fire)"/>'+
+   '<path d="M124 342 q12-30 18-8 q10-24 19 5 q5 22-19 24 q-24-2-18-21Z" fill="#e0863a" opacity=".85"/>'+
+   /* 家徽 */
+   '<g transform="translate(143,124)"><path d="M-38 -34 H38 V14 Q0 46 0 46 Q0 46 -38 14Z" fill="#4a1720" stroke="url(#gold)" stroke-width="2.6"/>'+
+   '<path d="M-14 -14 q14-12 28 0 q-6 16-14 22 q-8-6-14-22Z" fill="#0e0a12"/>'+
+   '<path d="M0 -8 q10 6 8 18 q-8 4-16 0 q-2-12 8-18Z" fill="#c8a24a"/></g>'+
+   /* 立燈 */
+   '<g><path d="M330 356 V214 M312 356 h36" stroke="#8a6d24" stroke-width="3" fill="none"/><path d="M306 214 h48 l-10-24 h-28Z" fill="#5e2a24" stroke="url(#gold)" stroke-width="1.6"/><circle cx="330" cy="222" r="58" fill="url(#candle)" filter="url(#soft)"/></g>'+
+   /* 配電盤 */
+   '<rect x="612" y="80" width="128" height="104" fill="#1a1218" stroke="url(#gold)" stroke-width="2.6"/>'+
+   '<path d="M612 80 l-20 -10 v104 l20 10" fill="#241a1e" stroke="url(#gold)" stroke-width="2"/>'+
+   '<g stroke="#f0d78f" stroke-width="2.4"><path d="M640 112 v14 M664 112 v14 M688 112 v14 M712 112 v14 M640 150 v14 M664 150 v14 M688 150 v14"/></g>'+
+   '<rect x="626" y="94" width="100" height="8" fill="#e8dcc0" opacity=".8"/>',
+  hots:[{id:"c8",x:676,y:132,l:"配電盤"}],
+  people:[{id:"s4",x:250,y:410},{id:"s3",x:412,y:404}]},
+ corridor:{n:"二樓長廊",
+  desc:"長廊兩側掛滿霍爾特家歷代的肖像，全都朝著同一個方向看。盡頭那扇彩繪窗滲了水，地上一小灘。客房的門都關著。",
+  art:'<rect width="800" height="470" fill="url(#wall)"/><rect width="800" height="340" fill="url(#damask)"/>'+
+   '<rect y="352" width="800" height="118" fill="url(#floor)"/>'+
+   '<rect y="288" width="800" height="64" fill="url(#wain)"/>'+
+   '<g fill="none" stroke="#6a4229" stroke-width="1.2" opacity=".85"><path d="M0 294 H800 M0 346 H800"/><path d="M46 302 h80 v36 h-80Z M170 302 h80 v36 h-80Z M294 302 h80 v36 h-80Z M418 302 h80 v36 h-80Z M542 302 h80 v36 h-80Z M666 302 h80 v36 h-80Z"/></g>'+
+   '<path d="M0 352 H800" stroke="url(#gold)" stroke-width="2.4"/>'+
+   /* 長毯 */
+   '<path d="M250 470 L330 356 L470 356 L560 470Z" fill="#4a1720" opacity=".8"/>'+
+   '<path d="M276 470 L344 366 L456 366 L534 470" fill="none" stroke="#c8a24a" stroke-width="1.3" opacity=".5"/>'+
+   /* 拱形透視 */
+   '<path d="M96 352 V150 A62 62 0 0 1 220 150 V352" fill="none" stroke="url(#gold)" stroke-width="2.4" opacity=".8"/>'+
+   '<path d="M580 352 V150 A62 62 0 0 1 704 150 V352" fill="none" stroke="url(#gold)" stroke-width="2.4" opacity=".8"/>'+
+   /* 客房門 */
+   '<rect x="118" y="176" width="82" height="176" fill="#2e1a14" stroke="url(#gold)" stroke-width="2.2"/>'+
+   '<g fill="none" stroke="#c8a24a" stroke-width="1.2" opacity=".7"><rect x="128" y="188" width="62" height="60"/><rect x="128" y="262" width="62" height="78"/></g><circle cx="190" cy="266" r="5" fill="url(#gold)"/>'+
+   '<rect x="600" y="176" width="82" height="176" fill="#2e1a14" stroke="url(#gold)" stroke-width="2.2"/>'+
+   '<g fill="none" stroke="#c8a24a" stroke-width="1.2" opacity=".7"><rect x="610" y="188" width="62" height="60"/><rect x="610" y="262" width="62" height="78"/></g><circle cx="612" cy="266" r="5" fill="url(#gold)"/>'+
+   /* 肖像 */
+   '<g><rect x="256" y="152" width="70" height="90" fill="#1d1424" stroke="url(#gold)" stroke-width="3"/><circle cx="291" cy="186" r="15" fill="#3e3350"/><path d="M270 242 q21-34 42 0Z" fill="#3e3350"/></g>'+
+   '<g><rect x="474" y="152" width="70" height="90" fill="#1d1424" stroke="url(#gold)" stroke-width="3"/><circle cx="509" cy="186" r="15" fill="#3e3350"/><path d="M488 242 q21-34 42 0Z" fill="#3e3350"/></g>'+
+   /* 盡頭彩繪窗 */
+   '<path d="M356 300 V168 A44 44 0 0 1 444 168 V300Z" fill="url(#glass)" stroke="url(#gold)" stroke-width="3.4"/>'+
+   '<path d="M400 300 V126 M356 214 H444" stroke="#8a6d24" stroke-width="2.2"/>'+
+   '<g fill="#d6e6f4" opacity=".7"><circle cx="376" cy="190" r="1.8"/><circle cx="424" cy="238" r="1.6"/><circle cx="412" cy="176" r="2"/><circle cx="368" cy="256" r="1.5"/></g>'+
+   '<path d="M368 356 q34 10 66 2" stroke="#6b8ba8" stroke-width="3.5" fill="none" opacity=".55"/>'+
+   /* 燭台壁燈 */
+   '<g><path d="M60 200 h26 M74 200 v-22" stroke="url(#gold)" stroke-width="2.4" fill="none"/><ellipse cx="74" cy="172" rx="3" ry="6" fill="#ffcf72"/><circle cx="74" cy="182" r="46" fill="url(#candle)" filter="url(#soft)"/></g>'+
+   '<g><path d="M714 200 h26 M728 200 v-22" stroke="url(#gold)" stroke-width="2.4" fill="none"/><ellipse cx="728" cy="172" rx="3" ry="6" fill="#ffcf72"/><circle cx="728" cy="182" r="46" fill="url(#candle)" filter="url(#soft)"/></g>'+
+   /* 行李箱 */
+   '<g transform="translate(0,4)"><rect x="196" y="372" width="112" height="74" rx="5" fill="#4a2a1c" stroke="url(#gold)" stroke-width="2.2"/>'+
+   '<path d="M196 402 H308" stroke="#c8a24a" stroke-width="2"/><path d="M238 372 v-14 q14-12 28 0 v14" fill="none" stroke="url(#gold)" stroke-width="2.4"/>'+
+   '<rect x="214" y="392" width="14" height="20" fill="url(#gold)"/><rect x="276" y="392" width="14" height="20" fill="url(#gold)"/></g>',
+  hots:[{id:"c9",x:252,y:392,l:"行李箱"}],
+  people:[{id:"s1",x:520,y:404}]}
 },
 methods:[
  {id:"m1",t:"兇手在眾人撞開門之後，才把備用鑰匙插進門內側——密室是事後偽造的"},
  {id:"m2",t:"兇手從窗戶進出，再從外面用細繩把窗閂拉上"},
- {id:"m3",t:"兇手用釣魚線穿過門縫，從走廊轉動內側的鑰匙"},
- {id:"m4",t:"根本沒有兇手，死者自己反鎖後失足撞上桌角"}
+ {id:"m3",t:"兇手用釣線穿過門縫，從走廊轉動內側的鑰匙"},
+ {id:"m4",t:"根本沒有兇手，死者自己扣上門閂後失足撞上桌角"}
 ],
 motives:[
- {id:"v1",t:"為了掩蓋長期虛報採購、侵吞的十幾萬"},
- {id:"v2",t:"為了阻止死者自首，說出二十年前肇事逃逸真正的駕駛"},
- {id:"v3",t:"為了阻止死者把山莊賣掉"},
- {id:"v4",t:"為二十年前那場車禍，向死者復仇"}
+ {id:"v1",t:"為了掩蓋長期塗改帳冊、侵吞的兩千馬克"},
+ {id:"v2",t:"為了阻止死者開口——那樁殺人案的追訴期只剩兩年"},
+ {id:"v3",t:"為了阻止死者把莊園賣掉"},
+ {id:"v4",t:"為二十八年前姐姐的死，向死者復仇"}
 ]
 };
 const K=["s2","m1","v2","d4","d1","d6"];
@@ -621,12 +909,46 @@ function renderTabs(){
   }).join("");
   $$("#sceneTabs button").forEach(b=>b.onclick=()=>{S.scene=b.dataset.k;renderScene();renderTabs();});
 }
+/* 時代感人物剪影 */
+function figure(kind){
+  const head='<circle cx="0" cy="-95" r="9.5"/>';
+  if(kind==="dress")   /* 及地長裙 */
+    return head+'<path d="M-13,-86 q13,-9 26,0 l5,32 l17,54 h-70 l17,-54Z"/>'+
+      '<path d="M-9,-54 q9,5 18,0" fill="none" stroke-width="1.1" opacity=".65"/>'+
+      '<path d="M-13,-84 q13,7 26,0" fill="none" stroke-width="1.1" opacity=".55"/>';
+  if(kind==="coat")    /* 及膝大衣＋靴 */
+    return head+'<path d="M-14,-86 q14,-9 28,0 l4,34 l3,38 h-42 l3,-38Z"/>'+
+      '<path d="M0,-86 V-16" fill="none" stroke-width="1.1" opacity=".6"/>'+
+      '<path d="M-11,-16 l-2,16 h10 l2,-16Z M11,-16 l2,16 h-10 l-2,-16Z"/>';
+  if(kind==="butler")  /* 燕尾服 */
+    return head+'<path d="M-9,-54 l-3,54 h9 l3,-54Z M9,-54 l3,54 h-9 l-3,-54Z"/>'+
+      '<path d="M-13,-86 q13,-9 26,0 l4,32 h-34Z"/>'+
+      '<path d="M-12,-54 l-8,42 h9 l7,-38Z M12,-54 l8,42 h-9 l-7,-38Z"/>'+
+      '<path d="M0,-84 l-6,9 l6,7 l6,-7Z" fill="#d8b968" stroke="none"/>';
+  /* suit 西裝 */
+  return head+'<path d="M-10,-48 l-3,48 h10 l3,-48Z M10,-48 l3,48 h-10 l-3,-48Z"/>'+
+    '<path d="M-13,-86 q13,-9 26,0 l4,40 h-34Z"/>'+
+    '<path d="M0,-84 l-5,8 l5,7 l5,-7Z" fill="#8c2230" stroke="none"/>';
+}
+
 function renderScene(){
   const sc=CASE.scenes[S.scene];
-  let h='<svg viewBox="0 0 800 470" preserveAspectRatio="xMidYMid meet"><defs><filter id="rough">'+
-    '<feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="9" result="n"/>'+
-    '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>'+
-    '<g filter="url(#rough)">'+sc.art+'</g>';
+  let h='<svg viewBox="0 0 800 470" preserveAspectRatio="xMidYMid meet"><defs>'+
+    '<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e1f3f"/><stop offset="55%" stop-color="#20152d"/><stop offset="100%" stop-color="#150e1e"/></linearGradient>'+
+    '<linearGradient id="wain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2119"/><stop offset="100%" stop-color="#1e110d"/></linearGradient>'+
+    '<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a14"/><stop offset="100%" stop-color="#130b09"/></linearGradient>'+
+    '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5c1c"/><stop offset="35%" stop-color="#e8cf86"/><stop offset="60%" stop-color="#a8862f"/><stop offset="100%" stop-color="#f0d78f"/></linearGradient>'+
+    '<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54708f"/><stop offset="100%" stop-color="#1d2740"/></linearGradient>'+
+    '<radialGradient id="candle"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="45%" stop-color="#d99a3c" stop-opacity=".28"/><stop offset="100%" stop-color="#d99a3c" stop-opacity="0"/></radialGradient>'+
+    '<radialGradient id="fire"><stop offset="0" stop-color="#ffbe5c" stop-opacity=".9"/><stop offset="50%" stop-color="#c8562a" stop-opacity=".3"/><stop offset="100%" stop-color="#8c2230" stop-opacity="0"/></radialGradient>'+
+    '<pattern id="damask" width="46" height="66" patternUnits="userSpaceOnUse">'+
+      '<g fill="none" stroke="#6b4f8a" stroke-width="1" opacity=".26">'+
+      '<path d="M23 6 C33 18 33 26 23 38 C13 26 13 18 23 6Z"/><circle cx="23" cy="21" r="2"/>'+
+      '<path d="M0 39 C10 51 10 59 0 71 M46 39 C36 51 36 59 46 71"/></g></pattern>'+
+    '<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>'+
+    '<filter id="soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>'+
+    '</defs>'+
+    '<g>'+sc.art+'</g>';
   sc.hots.forEach(o=>{
     const done=S.searched.has(o.id);
     h+='<g class="hot'+(done?" done":"")+'" data-c="'+o.id+'">'+
@@ -636,9 +958,11 @@ function renderScene(){
   sc.people.forEach(p=>{
     const sp=CASE.suspects[p.id];
     h+='<g class="person" data-s="'+p.id+'" transform="translate('+p.x+','+p.y+')">'+
-       '<g class="pbody" stroke="#c9b68d" stroke-width="2.4" fill="none" stroke-linecap="round">'+
-       '<circle cx="0" cy="-60" r="13"/><path d="M0,-47 V-10 M0,-40 l-17,23 M0,-40 l17,23 M0,-10 l-13,32 M0,-10 l13,32"/></g>'+
-       '<text class="plabel" y="42">'+sp.n+'</text></g>';
+       '<ellipse cx="0" cy="-6" rx="40" ry="10" fill="#000" opacity=".45"/>'+
+       '<circle cx="0" cy="-58" r="52" fill="url(#candle)" filter="url(#soft)" opacity=".55"/>'+
+       '<g class="pbody" fill="#150e1c" stroke="#d8b968" stroke-width="1.8" stroke-linejoin="round">'+
+       figure(sp.fig)+'</g>'+
+       '<text class="plabel" y="30">'+sp.n+'</text></g>';
   });
   h+='</svg>';
   $("#sceneBox").innerHTML=h;
@@ -712,7 +1036,7 @@ function renderNB(){
   if(S.tab==="clue"){
     const list=[...S.found];
     body.innerHTML=list.length?list.map(c=>cardHTML(c,false)).join(""):
-      '<div class="empty">還沒有任何線索。<br>去現場點紅圈搜證，或把證物拿給人看。</div>';
+      '<div class="empty">還沒有任何線索。<br>去現場點金圈搜證，或把證物拿給人看。</div>';
   }else{
     const list=[...S.ded];
     body.innerHTML=list.length?list.map(d=>cardHTML(d,true)).join(""):
@@ -791,37 +1115,85 @@ $("#accSubmit").onclick=()=>{
   const bOK=b[0]===K[3]&&b[1]===K[4]&&b[2]===K[5];
   const full=S.found.size===CLUE_TOTAL&&S.ded.size===DED_TOTAL;
   $("#accuseModal").classList.remove("on");
-  ending(right,right?(bOK&&full?"S":bOK?"A":"B"):"C",a);
+  ending(right,right?(bOK&&full?"S":bOK?"A":"B"):"C",a,b);
 };
 
 /* ---- 結局 ---- */
 const WIN_BODY=
-"「吳先生。」你叫住他。「二十年前那台車，是你開的。」\n\n"+
-"廚房的抹布停在流理台上。\n\n"+
-"他先是笑，說警官你別開玩笑。然後你把那把插在門上的備用鑰匙放到桌上，"+
-"再把死者外套裡那把磨到發鈍的正本放在旁邊。兩把鑰匙躺在一起，誰都看得出來哪一把是二十年來每天在用的。\n\n"+
-"「門從來沒有鎖過。」你說。「是你在大家撞開門、亂成一團的時候，把備用鑰匙插上去的。」\n"+
-"「你的不在場證明從二十一點四十開始算——可是他二十一點三十就已經死了。你這麼在意時間，是因為你知道時間是唯一能救你的東西。」\n\n"+
-"他終於不再擦那張桌子。\n\n"+
-"「他說他要去自首。」他的聲音很低。「二十年前那晚，他明明人在台北……他替我扛的。他說他扛得動。」\n"+
-"「那我這二十年算什麼？他一句話就要還回去，那我這二十年算什麼？」\n\n"+
-"天亮的時候，山下的搶通隊把路挖開了。柯若嵐站在門口看著車開下去，沒有哭。\n"+
-"她姐姐等了二十年，等到的不是簡文彥。\n\n"+
-"雨停了。霧屏山莊在陽光下看起來，只是一棟很舊的房子。";
+"「班奈特先生。」你叫住他。「一九〇〇年那個晚上，坐在駕駛座上的是你。」\n\n"+
+"備膳間的抹布停在流理台上。\n\n"+
+"他先是笑，說先生您真愛開玩笑。於是你把那把插在門上的備用鑰匙擺到檯面上，"+
+"再把死者大衣內袋裡那把磨到發鈍的正本放在旁邊。兩把鑰匙躺在一起，誰都看得出來哪一把是二十八年來每天在用的。\n\n"+
+"「那扇門從來沒有鎖過。」你說。「是您在大家撞開門、亂成一團的時候，把它插上去的。」\n"+
+"「您的不在場證明從二十一時四十分開始算——可是他二十一時三十分就已經死了。您那麼在意時間，是因為您知道時間是唯一救得了您的東西。」\n\n"+
+"他終於不再擦那張檯面。\n\n"+
+"「再兩年。」他的聲音很低。「先生，您明白嗎？再過兩年，那件事就再也沒有人追得到了。」\n"+
+"「我等了二十八年。老爺替我坐了三年牢，出來以後一句話都沒對我說過。我以為那就是他的答案。」\n"+
+"「結果他挑在最後兩年，說他要去自首。」\n\n"+
+"他抬起頭。「那我這二十八年，算什麼？」\n\n"+
+"天亮的時候，山下的人把橋架起來了。伊蓮娜站在門廊看著雪地裡那行腳印被押著走遠，沒有哭。\n"+
+"她姐姐在雪溝裡等了一整夜，又在無人知曉裡等了二十八年。\n\n"+
+"雪停了。渡鴉莊園在晨光下看起來，只是一棟很舊的房子。";
 const LOSE_BODY=
-"你說出那個名字的瞬間，房間裡安靜了兩秒。\n然後——什麼都沒有發生。\n\n"+
-"沒有崩潰，沒有自白。只有一句「警官，你有證據嗎」。\n"+
+"你說出那個名字的瞬間，大廳裡安靜了兩秒。\n然後——什麼都沒有發生。\n\n"+
+"沒有崩潰，沒有自白。只有一句「先生，您有證據嗎」。\n"+
 "你沒有。你手上那些東西，兜不成一條完整的線。\n\n"+
-"天亮後道路搶通，警方上山。門是從裡面鎖的，鑰匙插在內側，四個人各自有各自的說法。\n"+
-"三個月後，全案以意外結案：屋主於暴風夜自行反鎖書房，失足撞及桌角致死。\n\n"+
+"三天後橋通了，山下的警察上山。門是從裡面扣著的，鑰匙插在內側，四個人各有各的說法。\n"+
+"半年後全案以意外結案：屋主於暴風雪之夜自行扣上門閂，失足撞及桌角致死。\n\n"+
 "── 真相 ──\n\n"+
-"兇手是<b>吳建霖</b>。二十年前那場肇事逃逸，坐在駕駛座上的是他，簡文彥替他頂了罪。\n"+
-"那天晚上簡文彥告訴他，自己明天一早要去警局說出真相。二十一點三十，爭執中他抓起獎盃。\n\n"+
-"門根本沒有鎖過。他從廚房鑰匙櫃取走備用鑰匙，把門從外面帶上，在二十二點十分喊了那一聲「老闆房間鎖著」，"+
-"再趁撞門的混亂把鑰匙插進內側鎖孔。他的不在場證明從二十一點四十的跳電開始算——那時候人早就死了。\n\n"+
-"那疊被塗改的採購單據是真的，但那不是他殺人的理由。\n他不是為了十幾萬，是為了不被說出來。\n\n"+
-"隔年冬天，霧屏山莊換了新的主人。";
-function ending(ok,rank,a){
+"兇手是<b>葛雷格・班奈特</b>。一九〇〇年那樁不是車禍——他酒後駕著莊園的車撞倒那名年輕女子，"+
+"她當時還活著，而他把她拖進雪溝裡。那是殺人，追訴期三十年，一九三〇年才到期。\n"+
+"艾德蒙・霍爾特替他認了罪，坐了三年牢，沉默了二十八年。然後在只剩最後兩年的時候，決定開口。\n\n"+
+"那扇門根本沒有鎖過。他從備膳間的鑰匙櫃取走備用鑰匙，把門從外面帶上，"+
+"在二十二時十分喊了那一聲「書房從裡面鎖上了」，再趁撞門的混亂把鑰匙插進內側。\n"+
+"他的不在場證明從二十一時四十分的停電開始算——那時候人早就死了。\n\n"+
+"那本被塗改的帳冊是真的，但那不是他殺人的理由。\n他不是為了兩千馬克，是為了那兩年。\n\n"+
+"一九三〇年冬天，追訴期屆滿。渡鴉莊園換了新的主人。";
+/* 線索是從哪來的（給結局回顧用） */
+function sourceOf(cid){
+  if(CASE.clues[cid].t==="物證"){
+    for(const k in CASE.scenes)
+      if(CASE.scenes[k].hots.some(h=>h.id===cid))return"在「"+CASE.scenes[k].n+"」搜證取得";
+  }else{
+    for(const sid in CASE.suspects){
+      const r=CASE.suspects[sid].resp||{};
+      for(const trig in r)
+        if(r[trig].g===cid)return"拿「"+CASE.clues[trig].n+"」去問"+CASE.suspects[sid].n;
+    }
+  }
+  return"";
+}
+const nameOf=x=>(CASE.clues[x]||CASE.deds[x]).n;
+function buildReview(a,b){
+  const mt=CASE.methods.find(m=>m.id===a[1]),vt=CASE.motives.find(v=>v.id===a[2]);
+  const mk=CASE.methods.find(m=>m.id===K[1]),vk=CASE.motives.find(v=>v.id===K[2]);
+  const bn=x=>x?nameOf(x):"（沒有提出依據）";
+  const row=(lab,mine,right,okFlag,basisMine,basisRight)=>
+    '<tr><th>'+lab+'</th><td><span class="'+(okFlag?"rv-yes":"rv-no")+'">'+(okFlag?"✓":"✕")+'</span> '+mine+
+    (okFlag?'':'<br><span style="color:var(--ink3);font-size:12.5px">正解：'+right+'</span>')+
+    '<br><span style="color:var(--ink3);font-size:12.5px">你的依據：'+basisMine+
+    (basisMine===basisRight?'':'　→　應為：'+basisRight)+'</span></td></tr>';
+  let h='<h4>偵查回顧</h4><div class="rv-sec"><table class="rv-tbl">'+
+    row("兇手",CASE.suspects[a[0]].n,CASE.suspects[K[0]].n,a[0]===K[0],bn(b[0]),nameOf(K[3]))+
+    row("手法",mt.t,mk.t,a[1]===K[1],bn(b[1]),nameOf(K[4]))+
+    row("動機",vt.t,vk.t,a[2]===K[2],bn(b[2]),nameOf(K[5]))+
+    '</table></div>';
+  const missC=Object.keys(CASE.clues).filter(c=>!S.found.has(c));
+  h+='<div class="rv-sec"><h4>線索 '+S.found.size+' / '+CLUE_TOTAL+'</h4>';
+  h+=missC.length?'<ul class="rv-list">'+missC.map(c=>'<li>'+CASE.clues[c].n+
+      '<span class="where">'+sourceOf(c)+'</span></li>').join("")+'</ul>':
+      '<div class="rv-ok">✓ 現場沒有一樣東西被你放過。</div>';
+  h+='</div>';
+  const missD=Object.keys(CASE.deds).filter(d=>!S.ded.has(d));
+  h+='<div class="rv-sec"><h4>推論 '+S.ded.size+' / '+DED_TOTAL+'</h4>';
+  h+=missD.length?'<ul class="rv-list">'+missD.map(d=>'<li>'+CASE.deds[d].n+
+      '<span class="where">由「'+nameOf(CASE.deds[d].need[0])+'」＋「'+nameOf(CASE.deds[d].need[1])+'」對撞而來</span></li>').join("")+'</ul>':
+      '<div class="rv-ok">✓ 每一條線你都接起來了。</div>';
+  h+='</div>';
+  return h;
+}
+
+function ending(ok,rank,a,b){
   S.over=true;
   $("#endRank").textContent=rank;
   $("#endRank").className="rank "+(ok?"ok":"no");
@@ -835,6 +1207,7 @@ function ending(ok,rank,a){
     extra="\n\n你指認的是："+nm.n+"。";
   }
   $("#endBody").innerHTML=(ok?WIN_BODY:LOSE_BODY+extra)+(ok?extra:"");
+  $("#endReview").innerHTML=buildReview(a,b);
   const order={S:4,A:3,B:2,C:1},cur=LS.g("wupingBest");
   if(!cur||order[rank]>order[cur])LS.s("wupingBest",rank);
   screen("endScreen");
